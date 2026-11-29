@@ -1,0 +1,224 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Administration{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-on-surface antialiased design-admin{% endblock %}
+{% block content %}
+<aside class="fixed left-0 top-0 h-full w-72 bg-primary-container text-on-primary z-50 flex flex-col justify-between shadow-[0_4px_24px_rgba(15,39,66,0.25)]"><div class="flex flex-col flex-1 overflow-hidden"><div class="px-space-md py-space-md flex items-center gap-space-sm bg-primary"><div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary font-headline-sm font-bold"><span class="material-symbols-outlined text-primary text-[24px]">verified_user</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-white leading-none">SVMVS</span><span class="font-label-md text-label-md text-on-primary-container tracking-wider uppercase font-medium">Government of Sindh</span></div></div><div class="px-space-md py-space-xs bg-tertiary-container flex items-center justify-between text-on-tertiary-container font-label-md text-label-md"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>DEMO REGISTRY</span><span class="font-label-mono text-label-mono text-white">v4.2.1-SEC</span></div><nav class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-1" data-active-classes="bg-primary text-white font-title-md rounded-lg shadow-[0_2px_8px_rgba(0,18,39,0.35)]"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2.5 transition-all bg-primary text-white font-title-md rounded-lg shadow-[0_2px_8px_rgba(0,18,39,0.35)]" data-notice="This service is not available in the academic demo." data-path="dashboard-overview" href="/admin"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-title-md text-title-md">Dashboard Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="vehicle-management" href="/admin/vehicles"><span class="material-symbols-outlined text-[20px]">directions_car</span><span class="font-title-md text-title-md">Vehicle Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="owner-management" href="/admin/owners"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-title-md text-title-md">Owner Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="number-plate-management" href="/admin/plates"><span class="material-symbols-outlined text-[20px]">pin</span><span class="font-title-md text-title-md">Number Plate Mgmt</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="tax-management" href="/admin/tax-records"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-title-md text-title-md">Tax Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="user-management" href="#service-notice"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-title-md text-title-md">User Management</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="analytics-reports" href="#analytics"><span class="material-symbols-outlined text-[20px]">insert_chart</span><span class="font-title-md text-title-md">Analytics & Reports</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="advanced-search" href="/admin/vehicles"><span class="material-symbols-outlined text-[20px]">travel_explore</span><span class="font-title-md text-title-md">Advanced Search</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="database-performance" href="#performance"><span class="material-symbols-outlined text-[20px]">dns</span><span class="font-title-md text-title-md">DB Performance</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-primary-container hover:bg-primary/50 hover:text-white transition-all" data-notice="This service is not available in the academic demo." data-path="system-settings" href="#service-notice"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-title-md text-title-md">System Settings</span></a></nav></div><div class="p-space-sm bg-primary/70"><div class="flex items-center justify-between p-space-xs rounded-lg bg-primary-container shadow-[0_1px_4px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-2 min-w-0"><div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[20px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-label-lg text-label-lg text-white truncate font-semibold">{{ g.user.username }}</span><span class="font-label-md text-label-md text-on-primary-container truncate">Sindh Excise HQ</span></div></div><a class="p-1.5 text-on-primary-container hover:text-error hover:bg-error-container/30 rounded-lg transition-colors" data-logout="" data-notice="This service is not available in the academic demo." data-path="login" href="#sign-out" title="Sign Out"><span class="material-symbols-outlined text-[20px]">logout</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,39,66,0.06)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex flex-col"><div class="flex items-center gap-2"><span class="font-title-md text-title-md text-on-surface font-bold tracking-tight">Sindh Excise Motor Registration Wing</span><span class="px-2 py-0.5 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-fixed-variant font-bold uppercase tracking-wider">Central Admin</span></div><div class="flex items-center gap-3 text-on-surface-variant font-label-md text-label-md"><span>Cluster: <strong class="text-secondary font-semibold">Operational</strong></span><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span>Engine Sync: <strong class="text-on-surface font-semibold">Connected</strong></span></div></div></div><div class="flex items-center gap-space-sm"><div class="relative hidden xl:block w-72"><span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span><form action="/admin/vehicles" method="get"><input class="w-full pl-9 pr-3 py-1.5 bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-tertiary-container shadow-[0_1px_3px_rgba(15,39,66,0.05)]" name="q" placeholder="Registration, make, model…" type="text"/></form></div><button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/20 rounded-lg transition-colors" title="Emergency Broadcast" type="button"><span class="material-symbols-outlined text-[22px]">campaign</span></button><button class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" title="Notifications" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 bg-error text-on-error rounded-full flex items-center justify-center font-label-md text-label-md leading-none">5</span></button><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg" type="button"><span class="material-symbols-outlined text-[18px]">file_download</span><span>Export</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button><div class="flex items-center gap-2 pl-space-xs"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg text-on-surface font-semibold">Super Admin</span><span class="font-label-md text-label-md text-secondary font-medium">Full Clearance</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Ambient Highlight / Subtle Gradient Glow -->
+<div class="relative w-full overflow-hidden px-space-md lg:px-space-xl pt-space-lg pb-space-xl space-y-space-lg">
+<div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-primary-fixed/20 rounded-full blur-3xl opacity-60"></div>
+<div class="pointer-events-none absolute top-12 right-1/6 w-80 h-80 bg-secondary-container/25 rounded-full blur-3xl opacity-70"></div>
+<!-- Executive Header & Global Telemetry Strip -->
+<section class="relative bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-[0_2px_12px_rgba(15,39,66,0.06)]">
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-space-md">
+<!-- Title & Subtitle with Official Provincial Badges -->
+<div class="space-y-1.5 max-w-3xl">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-white font-label-md text-label-md tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-ping"></span>
+              Live Provincial Telemetry
+            </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>Academic Demo</span>
+<span class="font-label-mono text-label-mono text-outline">UPDATED: <span id="clock-timestamp">{{ updated }}</span></span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Executive Administration Overview & Telemetry</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Provincial motor registry analytics, revenue reconciliation, security plate logistics, and live audit feed across Sindh divisions.</p>
+</div>
+<!-- Filter & Control Group -->
+<div class="flex flex-wrap items-center gap-space-sm pt-2 xl:pt-0">
+<!-- Time Period Select -->
+<div class="relative inline-flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">calendar_today</span>
+<select aria-label="Fiscal Period" class="appearance-none pl-9 pr-8 py-2 bg-surface-container-low text-on-surface font-label-lg text-label-lg rounded-lg focus:outline-none focus:ring-2 focus:ring-on-tertiary-container cursor-pointer shadow-sm">
+<option selected="" value="fy2425q3">All assessment years</option>
+
+
+
+</select>
+<span class="material-symbols-outlined absolute right-2.5 pointer-events-none text-outline text-[18px]">expand_more</span>
+</div>
+<!-- Region / Division Select -->
+<div class="relative inline-flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">location_on</span>
+<select aria-label="Administrative Division" class="appearance-none pl-9 pr-8 py-2 bg-surface-container-low text-on-surface font-label-lg text-label-lg rounded-lg focus:outline-none focus:ring-2 focus:ring-on-tertiary-container cursor-pointer shadow-sm">
+<option selected="" value="all">All Sindh Divisions</option>
+
+
+
+
+
+</select>
+<span class="material-symbols-outlined absolute right-2.5 pointer-events-none text-outline text-[18px]">expand_more</span>
+</div>
+<!-- Live Refresh Button -->
+<button class="group flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-variant text-primary transition-all shadow-sm active:scale-95" id="btn-refresh" title="Force In-Memory Data Synchronization" type="button">
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-180 transition-transform duration-500 text-on-primary-fixed-variant">sync</span>
+<span class="font-label-lg text-label-lg font-semibold">Sync</span>
+</button>
+<!-- Export Action -->
+<div class="relative">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-white hover:bg-primary transition-all shadow-md active:translate-y-0.5" id="btn-export-dossier" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">picture_as_pdf</span>
+<span class="font-label-lg text-label-lg font-bold">Export Brief</span>
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 6 Core Executive KPI Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md">
+<!-- KPI 1: Total Registered Vehicles -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_rgba(15,39,66,0.05)] hover:shadow-[0_8px_20px_rgba(15,39,66,0.09)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Total Registered Fleet</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">{{ '{:,}'.format(metrics.vehicles) }}</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[26px]">directions_car</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between"><span class="text-body-sm text-secondary">Active registrations</span></div>
+</div>
+<!-- KPI 2: Total Vehicle Owners -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_rgba(15,39,66,0.05)] hover:shadow-[0_8px_20px_rgba(15,39,66,0.09)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Active Vehicle Owners</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">{{ owners }}</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/50 flex items-center justify-center text-on-tertiary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[26px]">badge</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between"><span class="text-body-sm text-secondary">Owners of active vehicles</span></div>
+</div>
+<!-- KPI 3: Total Collected Tax (FY 2024-25) -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_rgba(15,39,66,0.05)] hover:shadow-[0_8px_20px_rgba(15,39,66,0.09)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Provincial Tax Collected (All Years)</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-secondary font-extrabold tracking-tight">PKR {{ '{:,}'.format(metrics.collected) }}</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center text-on-secondary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between"><span class="text-body-sm text-secondary">Recorded payments</span></div>
+</div>
+<!-- KPI 4: Outstanding Tax Arrears -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_rgba(15,39,66,0.05)] hover:shadow-[0_8px_20px_rgba(15,39,66,0.09)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Outstanding Default Arrears</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-error font-extrabold tracking-tight">PKR {{ '{:,}'.format(metrics.outstanding) }}</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container/60 flex items-center justify-center text-on-error-container shrink-0">
+<span class="material-symbols-outlined text-[26px]">warning</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between"><span class="text-body-sm text-secondary">{{ metrics.debtors }} vehicles with dues</span></div>
+</div>
+<!-- KPI 5: Pending Security Plates Queue -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_rgba(15,39,66,0.05)] hover:shadow-[0_8px_20px_rgba(15,39,66,0.09)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Security Plate Production Queue</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">{{ metrics.plates[0].count+metrics.plates[1].count }}</span>
+<span class="font-label-lg text-label-lg text-outline">Plates</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[26px]">precision_manufacturing</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between"><span class="text-body-sm text-secondary">Pending and processing</span></div>
+</div>
+<!-- KPI 6: Delivered & Vaulted Plates -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_rgba(15,39,66,0.05)] hover:shadow-[0_8px_20px_rgba(15,39,66,0.09)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Delivered & Secure Vaulted</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">{{ metrics.plates[2].count+metrics.plates[3].count }}</span>
+<span class="font-label-lg text-label-lg text-outline">Plates</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container/70 flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-[26px]">inventory_2</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between"><span class="text-body-sm text-secondary">Ready and delivered</span></div>
+</div>
+</section>
+<!-- Visualizations Bento Grid - Row 1 (Chart 1 & Chart 2) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Chart 1: Vehicles by Category & Propulsion (Doughnut Ring Chart) - 5 Cols -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(15,39,66,0.05)] flex flex-col justify-between" id="analytics"><div><div class="text-label-md uppercase text-outline">Asset Classification</div><h3 class="text-headline-sm font-headline-sm">Fleet by Category & Usage</h3></div><div class="relative h-60 my-4"><canvas data-series="fleet" aria-label="Fleet by Category & Usage"></canvas></div>{% for r in metrics.fleet %}<div class="flex items-center justify-between bg-surface-container-low rounded px-3 py-2 my-1 text-body-sm"><span>{{ r._id }}</span><strong>{{ r.count }}</strong></div>{% else %}<p>No records.</p>{% endfor %}</div>
+<!-- Chart 2: Monthly Provincial Tax Collection & Revenue Trend (Multi-bar / Area Chart) - 7 Cols -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(15,39,66,0.05)] flex flex-col justify-between"><div><div class="text-label-md uppercase text-outline">Registry Pipeline</div><h3 class="text-headline-sm font-headline-sm">Plate Applications by Stage</h3></div><div class="relative h-60 my-4"><canvas data-series="plates" aria-label="Plate Applications by Stage"></canvas></div>{% for r in metrics.plates %}<div class="flex items-center justify-between bg-surface-container-low rounded px-3 py-2 my-1 text-body-sm"><span>{{ r._id }}</span><strong>{{ r.count }}</strong></div>{% else %}<p>No records.</p>{% endfor %}</div>
+</div>
+<!-- Visualizations Bento Grid - Row 2 (Charts 3, 4, 5, 6) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-md">
+<!-- Chart 3: Vehicle Registrations by Division (Horizontal Bar Chart) - 4 Cols -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(15,39,66,0.05)] flex flex-col">
+<div class="text-label-md uppercase text-outline">Geographic Distribution</div><h3 class="text-headline-sm font-headline-sm">Registration by Division</h3>
+{% for r in metrics.cities %}{% set pct=(100*r.count/metrics.vehicles)|round(1) %}
+<div class="my-2 text-body-sm"><div class="flex justify-between"><span>{{ r._id }}</span><strong>{{ r.count }} ({{ pct }}%)</strong></div>
+<span class="distribution-track"><i style="width:{{ pct }}%"></i></span></div>{% else %}<p>No records.</p>{% endfor %}
+<small class="mt-auto text-secondary">Active registry · {{ metrics.cities|length }} cities</small></div>
+<!-- Chart 4: Popular Vehicle Manufacturers & Market Share - 4 Cols -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(15,39,66,0.05)] flex flex-col justify-between"><div><div class="text-label-md uppercase text-outline">OEM Market Share</div><h3 class="text-headline-sm font-headline-sm">Registered Manufacturers</h3></div>{% for r in metrics.brands %}<div class="flex items-center justify-between bg-surface-container-low rounded px-3 py-2 my-1 text-body-sm"><span>{{ r._id }}</span><strong>{{ r.count }}</strong></div>{% else %}<p>No records.</p>{% endfor %}</div>
+<!-- Chart 5 & 6 Stacked Column: Plate Dispatch Status & Tax Compliance - 4 Cols -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Chart 5: Security Number Plate Dispatch Status -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(15,39,66,0.05)] flex-1">
+<div class="text-label-md uppercase text-outline">Logistics Status</div><h3 class="text-headline-sm font-headline-sm">Plate Production Lifecycle</h3>
+{% set total=metrics.plates|sum(attribute='count') %}
+<div class="lifecycle-bar" aria-hidden="true">{% for r in metrics.plates %}<i style="width:{{ 100*r.count/total if total else 0 }}%"></i>{% endfor %}</div>
+<div class="grid grid-cols-2 gap-2 text-body-sm">{% for r in metrics.plates %}<span>{{ r._id }}: <b>{{ r.count }}</b></span>{% endfor %}</div></div>
+<!-- Chart 6: Paid vs Unpaid Provincial Tax Compliance Comparison -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(15,39,66,0.05)] flex-1">
+<div class="text-label-md uppercase text-outline">Compliance Telemetry</div><h3 class="text-headline-sm font-headline-sm">Motor Vehicle Tax Compliance</h3>
+{% set total=metrics.collected+metrics.outstanding %}{% set pct=(100*metrics.collected/total)|round|int if total else 0 %}
+<div class="flex items-center gap-3 py-5 text-body-sm"><span class="tax-ring" style="--paid:{{ pct }}%"><b>{{ pct }}%</b></span>
+<div><p>Collected: <b class="text-secondary">PKR {{ "{:,}".format(metrics.collected) }}</b></p><p>Outstanding: <b class="text-error">PKR {{ "{:,}".format(metrics.outstanding) }}</b></p></div></div></div>
+</div>
+</div>
+<!-- Operational Verification & Real-Time Incident Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_2px_12px_rgba(15,39,66,0.06)] overflow-hidden"><div class="p-space-lg"><small class="uppercase text-outline">Registry administration</small><h3 class="font-headline-sm text-headline-sm">Outstanding vehicle assessments</h3></div><div class="overflow-x-auto"><table class="w-full text-body-md"><thead class="bg-surface-container-low"><tr><th class="p-4 text-left">Registration</th><th class="text-left">Outstanding amount</th><th>Registry action</th></tr></thead><tbody>{% for row in metrics.top_debts %}<tr class="border-b border-surface-container-low"><td class="p-4">{{ row._id }}</td><td>PKR {{ '{:,}'.format(row.balance) }}</td><td class="text-center"><a class="text-secondary" href="/admin/vehicles?q={{ row._id|urlencode }}">View dossier</a></td></tr>{% else %}<tr><td class="p-4">No balances outstanding.</td></tr>{% endfor %}</tbody></table></div></section>
+<!-- Database & Infrastructure Health Quick Telemetry Bar -->
+<section class="bg-primary-container text-white rounded-xl p-space-md shadow-[0_4px_20px_rgba(15,39,66,0.2)]" id="performance"><div class="p-space-md"><span class="material-symbols-outlined">dns</span> Sindh Registry Infrastructure · MongoDB</div><div>Unique registration index · Native text search</div><a class="text-secondary-fixed" href="/admin/vehicles">Open registry search →</a></section>
+</div>
+<!-- Client-Side Interactive Sync Script -->
+
+</div></main></div>
+{% endblock %}

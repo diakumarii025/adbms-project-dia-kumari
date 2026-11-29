@@ -1,6 +1,6 @@
 # Sindh Vehicle Management & Verification System
 
-A Flask, PyMongo and MongoDB academic portal with four citizen services, owner-scoped accounts and an administrative registry. The interface follows the supplied Stitch designs using Jinja, Bootstrap, local fonts and Chart.js. All vehicle and identity records are synthetic.
+A Flask, PyMongo and MongoDB academic portal with four citizen services, owner-scoped accounts and an administrative registry. The eight primary screens use the supplied Stitch layouts as Jinja templates in `templates/stitch/`, with locally compiled Tailwind utilities, local fonts, Material Symbols and the supplied imagery. The record-management forms use Bootstrap. All vehicle and identity records are synthetic; a reference smart card or catalog photograph is illustrative.
 
 ![Portal overview](docs/screenshots/home.png)
 

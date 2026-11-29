@@ -1,0 +1,37 @@
+@font-face{font-family:Inter;src:url(../vendor/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../vendor/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Material Symbols Outlined";src:url(material-symbols.woff2) format("woff2");font-weight:100 700;font-display:block}
+.material-symbols-outlined{font-family:"Material Symbols Outlined";font-style:normal;font-weight:normal;letter-spacing:normal;line-height:1;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0}body{overscroll-behavior:none}main>:first-child{margin-top:0!important}main>:last-child{margin-bottom:0!important}
+header nav a[aria-current=page],.chosen-tab{background:#001227!important;color:white!important}
+.mobile-nav{display:none}.enhanced-contrast{filter:contrast(1.23)}
+:focus-visible{outline:3px solid #0e85bc;outline-offset:2px}
+dialog{position:fixed;inset:0;margin:auto;padding:24px;width:min(420px,90vw);border-radius:14px;background:white;color:#0f2742;box-shadow:0 15px 60px #0f274244}
+dialog::backdrop{background:#0f27427a}dialog h2{font-size:21px;font-weight:700}dialog p{margin:12px 0}dialog button{background:#0f2742;color:white;border-radius:7px;padding:8px 20px}
+[data-state=future]{opacity:.5}[data-state=current]{opacity:1}
+[hidden]{display:none!important}
+.design-admin #analytics{position:relative}
+.design-admin .chart-total{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;font-weight:700;font-size:1.5rem;color:#001227}
+.design-admin .chart-total small{font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.design-admin .distribution-track{display:block;height:9px;background:#e5eeff;border-radius:20px;overflow:hidden;margin-top:5px}
+.design-admin .distribution-track i{display:block;height:100%;border-radius:inherit;background:#0f2742}
+.design-admin .lifecycle-bar{display:flex;height:14px;border-radius:12px;overflow:hidden;background:#eff4ff;margin:16px 0}
+.design-admin .lifecycle-bar i:nth-child(1){background:#001227}.design-admin .lifecycle-bar i:nth-child(2){background:#006c4a}.design-admin .lifecycle-bar i:nth-child(3){background:#0096d5}.design-admin .lifecycle-bar i:nth-child(4){background:#ba1a1a}
+.design-admin .tax-ring{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:100%;background:conic-gradient(#006c4a var(--paid),#ffdad6 0)}
+.design-admin .tax-ring b{display:grid;place-items:center;width:54px;height:54px;border-radius:100%;background:white}
+@media(max-width:1023px){
+header:has(.mobile-nav){position:relative}header:has(.mobile-nav)+main{padding-top:0!important}
+.mobile-nav{display:block;background:#eff4ff}.mobile-nav summary{cursor:pointer;font-weight:600;padding:8px 16px}.mobile-nav a{display:inline-block;padding:10px}
+.design-admin>aside,.design-citizen>aside{position:relative;width:auto;height:auto;display:block}.design-admin>aside nav,.design-citizen>aside nav{display:flex;overflow-x:auto;gap:8px}.design-admin>aside nav a,.design-citizen>aside nav a{flex:none}
+.design-admin>div.pl-72,.design-citizen>div.pl-72{padding-left:0}.design-admin header,.design-citizen header{position:relative;left:0;width:auto}
+}
+@media(max-width:767px){
+header:has(.mobile-nav)>div>div{height:auto;min-height:44px;padding:8px 12px;gap:8px}
+header:has(.mobile-nav)>div:first-child>div>div:nth-child(2)>:not([data-contrast]){display:none}
+header:has(.mobile-nav) img{max-width:42px}
+.design-login main{padding:12px}.design-login main>div{max-width:100%}
+.design-admin main,.design-citizen main{padding:14px;overflow-x:auto}
+.design-admin header,.design-citizen header{flex-wrap:wrap;height:auto}.design-admin header>*{min-width:0}
+.design-admin main>section,.design-citizen main>section{min-width:0}
+}
+@media print{header,aside,footer,button,dialog,.mobile-nav,form,.login-feedback{display:none!important}main,.pl-72{padding:0!important}body{background:white!important}#verifiedCardSection{break-inside:avoid}}

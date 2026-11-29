@@ -1,0 +1,329 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Account Access{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-body-md text-on-surface antialiased design-login{% endblock %}
+{% block content %}
+<main class="min-h-screen w-full flex items-center justify-center p-gutter bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-[1440px] w-full mx-auto p-space-sm md:p-space-lg lg:p-margin">
+<!-- Top Institutional Banner Strip -->
+<header class="w-full bg-surface-container-lowest shadow-sm rounded-xl px-space-md py-space-sm mb-space-lg flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider block">Academic Civic Gateway</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Government of Sindh • Excise, Taxation & Narcotics Control</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container rounded-full text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Academic Demo Registry</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Helpline: 021-99202521</span>
+</div>
+<div class="flex items-center bg-surface-container rounded-lg p-0.5">
+<button class="px-2.5 py-0.5 rounded text-on-surface bg-surface-container-lowest shadow-sm font-label-md text-label-md" type="button">EN</button>
+<button class="px-2.5 py-0.5 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md" type="button">اردو</button>
+</div>
+</div>
+</header>
+<!-- Main Split Portal Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Civic Hero & Trust Architecture (5 Cols) -->
+<section class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Institutional Emblem & Brand Card -->
+<div class="relative bg-primary-container text-on-primary rounded-xl p-space-lg overflow-hidden shadow-xl">
+<!-- Background Abstract Elements -->
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-secondary/15 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-surface-tint/20 blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<!-- Crest & Emblem Representation -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-xl bg-surface-container-lowest/10 backdrop-blur-md flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-[36px] text-secondary-fixed">shield_lock</span>
+</div>
+<div>
+<span class="font-label-mono text-label-mono text-secondary-fixed uppercase tracking-wider block">SVMVS • Digital Sindh</span>
+<h2 class="font-headline-sm text-headline-sm text-surface-container-lowest tracking-tight">Vehicle Management & Verification</h2>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-md text-label-md bg-secondary text-on-secondary shadow-sm">
+                Ver. 4.2
+              </span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-surface-container-lowest leading-tight">
+                Welcome to Sindh's Centralized Digital Vehicle Portal
+              </h1>
+<p class="font-body-md text-body-md text-primary-fixed-dim mt-space-xs">
+                A unified electronic registry guaranteeing transparent vehicular identity, instant token settlements, and robust anti-theft telemetry for Karachi, Hyderabad, Sukkur, and all Sindh divisions.
+              </p>
+</div>
+<!-- Bulleted Civic Values -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-start gap-space-xs bg-surface-container-lowest/5 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">verified</span>
+<div>
+<h3 class="font-title-md text-title-md text-surface-container-lowest">Real-Time Vehicle Verification & CPLC Clearance</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Instant authenticity cross-check against Sindh Police and Anti-Car Lifting Cell (ACLC) registries.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs bg-surface-container-lowest/5 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">receipt_long</span>
+<div>
+<h3 class="font-title-md text-title-md text-surface-container-lowest">Instant Token Tax E-Payment (1Bill PSL)</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Zero surcharge digital invoices payable via any Pakistani banking app or ATM with instant ledger credit.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs bg-surface-container-lowest/5 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">smart_card_reader</span>
+<div>
+<h3 class="font-title-md text-title-md text-surface-container-lowest">Digital Smart Card & Security Plate Dispatch</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Live biometric track-and-trace on physical laser-etched plates and smart-card postal delivery.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs bg-surface-container-lowest/5 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">fingerprint</span>
+<div>
+<h3 class="font-title-md text-title-md text-surface-container-lowest">Secure NADRA-Linked Biometrics</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">End-to-end CNIC authenticity preventing counterfeit ownership transfers and bogus proxies.</p>
+</div>
+</div>
+</div>
+<!-- Trust Seals -->
+<div class="pt-space-xs flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-2 bg-surface-container-lowest/10 px-3 py-1.5 rounded-lg text-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="font-label-mono text-label-mono">256-Bit SSL Secured</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/10 px-3 py-1.5 rounded-lg text-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span class="font-label-mono text-label-mono">NADRA Verified Gateway</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Metrics Mini-Bento Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">Portal Metrics • Past 24 Hours</span>
+<span class="font-label-md text-label-md text-secondary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Live
+            </span>
+</div>
+<div class="grid grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">14,290</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Plates Verified</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Rs. 8.2M</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Tax Processed</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1,840</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Transfers Done</span>
+</div>
+</div>
+<!-- Quick Notice -->
+<div class="bg-surface-container p-3 rounded-lg flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-surface-tint text-[20px]">notifications_active</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Annual Token Tax 2024-25 discount rebate (10%) applies automatically for electronic payments through this portal.
+            </p>
+</div>
+</div>
+</section>
+<!-- Right Column: Interactive Authentication Card (7 Cols) -->
+<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md md:p-space-lg shadow-xl relative">
+<!-- Tab Switcher Navigation -->
+<div class="w-full bg-surface-container-low p-1.5 rounded-xl mb-space-lg">
+<div class="grid grid-cols-3 gap-1" role="tablist">
+<button aria-selected="true" class="w-full py-2.5 px-3 rounded-lg font-title-md text-title-md font-semibold transition-all duration-200 bg-surface-container-lowest text-on-surface shadow-md flex items-center justify-center gap-1.5" id="tab-login" onclick="switchPortalTab('login')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span>Citizen Login</span>
+</button>
+<button aria-selected="false" class="w-full py-2.5 px-3 rounded-lg font-title-md text-title-md font-semibold transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container flex items-center justify-center gap-1.5" id="tab-register" onclick="switchPortalTab('register')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Demo Accounts</span>
+</button>
+<button aria-selected="false" class="w-full py-2.5 px-3 rounded-lg font-title-md text-title-md font-semibold transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-container flex items-center justify-center gap-1.5" id="tab-admin" onclick="switchPortalTab('admin')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+<span>Admin Access</span>
+</button>
+</div>
+</div>
+<!-- ==================== VIEW 1: CITIZEN LOGIN ==================== -->
+<div class="flex flex-col gap-space-md" id="view-login">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Citizen Identity Portal</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sign In to Your Vehicle Dashboard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in with your demo username to access the vehicles linked to your account.</p>
+</div>
+<form class="flex flex-col gap-space-md">
+<!-- CNIC / Email Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center justify-between" for="citizen-id">
+<span>Demo account username<span class="text-error">*</span></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">e.g. citizen</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3.5 text-[20px] pointer-events-none">badge</span>
+<input class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest text-on-surface rounded-lg shadow-sm focus:outline-none focus:bg-surface-container-lowest transition-all" id="citizen-id" name="citizen_id" onblur="this.style.boxShadow='0 0 0 1px #c4c6ce'" onfocus="this.style.boxShadow='0 0 0 2px #0f2742, 0 0 0 4px rgba(15,39,66,0.1)'" placeholder="citizen" required="" style="box-shadow: 0 0 0 1px #c4c6ce;" type="text"/>
+</div>
+</div>
+<!-- Password Field with Toggle -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="citizen-pass">
+                  Password <span class="text-error">*</span>
+</label>
+<a class="font-label-md text-label-md text-surface-tint hover:underline" data-notice="For the seeded citizen accounts use SindhDemo123!. The private admin password is in the local .env." href="#service-notice">
+                  Forgot Password?
+                </a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3.5 text-[20px] pointer-events-none">lock</span>
+<input class="w-full pl-11 pr-11 py-3 bg-surface-container-lowest text-on-surface rounded-lg shadow-sm focus:outline-none focus:bg-surface-container-lowest transition-all" id="citizen-pass" name="citizen_password" onblur="this.style.boxShadow='0 0 0 1px #c4c6ce'" onfocus="this.style.boxShadow='0 0 0 2px #0f2742, 0 0 0 4px rgba(15,39,66,0.1)'" placeholder="Enter your confidential password" required="" style="box-shadow: 0 0 0 1px #c4c6ce;" type="password"/>
+<button aria-label="Toggle password view" class="absolute right-3.5 text-on-surface-variant hover:text-on-surface focus:outline-none" onclick="togglePasswordVisibility('citizen-pass', this)" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember & Device Option -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 accent-[#0f2742]" name="remember" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Remember this device for 30 days</span>
+</label>
+<span class="font-label-mono text-label-mono text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded">Demo account</span>
+</div>
+<!-- Primary Submit Action -->
+<button class="w-full py-3.5 px-6 rounded-lg bg-primary-container text-on-primary font-title-md text-title-md font-semibold hover:bg-surface-tint focus:outline-none transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg" type="submit">
+<span>Sign In to Citizen Portal</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<p role="status" class="login-feedback text-error mt-2"></p></form>
+<!-- Alternative Biometric Login -->
+<div class="relative my-space-xs flex items-center justify-center">
+<div class="w-full h-px bg-surface-container-high"></div>
+<span class="absolute bg-surface-container-lowest px-3 font-label-mono text-label-mono text-on-surface-variant uppercase">Or Verify Via</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<button class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2 text-on-surface font-title-md text-title-md" onclick="demoAccount('citizen')" type="button">
+<span class="material-symbols-outlined text-secondary text-[22px]">fingerprint</span>
+<span>Use citizen demo</span>
+</button>
+<button class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2 text-on-surface font-title-md text-title-md" onclick="demoAccount('citizen2')" type="button">
+<span class="material-symbols-outlined text-surface-tint text-[22px]">contactless</span>
+<span>Use second demo</span>
+</button>
+</div>
+<!-- Assistance Footer -->
+<div class="pt-space-xs flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<a class="hover:underline flex items-center gap-1" data-notice="For the seeded citizen accounts use SindhDemo123!. The private admin password is in the local .env." href="#service-notice">
+<span class="material-symbols-outlined text-[16px]">help</span>
+<span>Citizen Help & User Manual</span>
+</a>
+<span class="font-label-mono text-label-mono">Sindh Portal ID: 410-A</span>
+</div>
+</div>
+<!-- ==================== VIEW 2: CITIZEN REGISTRATION ==================== -->
+<div class="hidden flex-col gap-space-md" id="view-register"><p class="text-label-md">ACADEMIC DEMONSTRATION</p><h2 class="font-headline-lg text-headline-lg">Citizen demo accounts</h2><p class="my-4">Use <b>citizen</b> or <b>citizen2</b> with password <b>SindhDemo123!</b>. Each account is linked to a different synthetic owner. No personal details or enrollment are required.</p><button type="button" onclick="switchPortalTab('login')" class="bg-primary text-white px-5 py-3 rounded-lg">Return to sign in</button></div>
+<!-- ==================== VIEW 3: ADMIN ACCESS ==================== -->
+<div class="hidden flex-col gap-space-md" id="view-admin">
+<!-- Strict Statutory Notice -->
+<div class="bg-error-container p-space-md rounded-xl text-on-error-container flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[24px]">gavel</span>
+<span class="font-title-md text-title-md font-bold text-error uppercase">Restricted Administrative Gateway</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-error-container leading-relaxed">
+<strong>OFFICIAL SECRETS ACT & PECA 2016 WARNING:</strong> Unauthorized access to provincial vehicle databases, chassis logs, or modification of revenue parameters is a non-bailable federal offense punishable by up to 14 years rigorous imprisonment. All IP footprints and keystrokes are recorded in real-time.
+            </p>
+</div>
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-wider">Excise Officer & Inspectorate Auth</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Departmental Sign In</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Requires Authorized Smart Card Token or Biometric Hardware Security Key.</p>
+</div>
+<form class="flex flex-col gap-space-md">
+<!-- Officer ID -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="officer-id">Administrator username<span class="text-error">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3.5 text-[20px] pointer-events-none">shield_person</span>
+<input class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest text-on-surface rounded-lg shadow-sm focus:outline-none" id="officer-id" name="officer_id" onblur="this.style.boxShadow='0 0 0 1px #c4c6ce'" onfocus="this.style.boxShadow='0 0 0 2px #001227'" placeholder="admin" required="" style="box-shadow: 0 0 0 1px #c4c6ce;" type="text"/>
+</div>
+</div>
+<!-- Master Security Key -->
+<div class="flex flex-col gap-1">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="officer-pass">Administrator password<span class="text-error">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3.5 text-[20px] pointer-events-none">key</span>
+<input class="w-full pl-11 pr-11 py-3 bg-surface-container-lowest text-on-surface rounded-lg shadow-sm focus:outline-none" id="officer-pass" name="officer_pass" onblur="this.style.boxShadow='0 0 0 1px #c4c6ce'" onfocus="this.style.boxShadow='0 0 0 2px #001227'" placeholder="Enter encrypted security key" required="" style="box-shadow: 0 0 0 1px #c4c6ce;" type="password"/>
+<button class="absolute right-3.5 text-on-surface-variant hover:text-on-surface focus:outline-none" onclick="togglePasswordVisibility('officer-pass', this)" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Mathematical Civic Captcha Verification Block -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="bg-primary text-on-primary font-label-mono text-label-mono px-3 py-2 rounded tracking-widest font-bold select-none">
+<span id="captcha-display">7 + 9 = ?</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded" onclick="generateCaptcha()" title="Generate new calculation" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+<div class="w-full sm:w-48">
+<input class="w-full px-3 py-2 bg-surface-container-lowest text-on-surface rounded text-center font-label-mono text-label-mono focus:outline-none shadow-sm" id="captcha-input" placeholder="Captcha result" required="" style="box-shadow: 0 0 0 1px #c4c6ce;" type="number"/>
+</div>
+</div>
+<!-- 2FA Notice Indicator -->
+<div class="p-3 bg-tertiary-container text-tertiary-fixed rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">token</span>
+<p class="font-body-sm text-body-sm">
+                Mandatory Hardware PKI: Yubikey or Sindh Gov TOTP authenticator prompt will follow password verification.
+              </p>
+</div>
+<!-- Admin Sign In Button -->
+<button class="w-full py-3.5 px-6 rounded-lg bg-primary text-on-primary font-title-md text-title-md font-semibold hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-lg" type="submit">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Authenticate Official Clearance</span>
+</button>
+<p role="status" class="login-feedback text-error mt-2"></p></form>
+<div class="flex items-center justify-between font-label-mono text-label-mono text-on-surface-variant pt-space-xs">
+<span>Terminal: GOS-EXC-SRV04</span>
+<a class="text-surface-tint hover:underline" data-notice="For the seeded citizen accounts use SindhDemo123!. The private admin password is in the local .env." href="#service-notice">
+              Contact Systems Administrator
+            </a>
+</div>
+</div>
+</section>
+</div>
+<!-- Official Statutory Bottom Security Strip -->
+<footer class="mt-space-lg bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm text-left">
+<span class="material-symbols-outlined text-surface-tint text-[24px] shrink-0">security_update_good</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">CIVIC SECURITY PROTOCOL:</strong> This system is strictly for authorized civic service access. Unauthorized access attempts, automated web crawling, or spoofing are continuously logged and punishable under Pakistan Electronic Crimes Act (PECA 2016).
+        </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 font-label-mono text-label-mono text-on-surface-variant">
+<span>© 2025 Government of Sindh</span>
+<span>•</span>
+<span>All Rights Reserved</span>
+</div>
+</footer>
+</div>
+</div>
+</main>
+{% endblock %}

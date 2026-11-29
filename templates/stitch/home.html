@@ -1,0 +1,548 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Home{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-body-md text-on-surface antialiased design-home{% endblock %}
+{% block content %}
+{% include 'stitch/header.html' %}<main class="w-full pt-[120px] bg-surface min-h-[calc(100vh-120px)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow & Hero Section -->
+<section class="relative w-full overflow-hidden bg-surface py-space-xl lg:py-20">
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="absolute top-20 right-0 w-[30rem] h-[30rem] rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-gutter relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Hero Text & Search Column -->
+<div class="lg:col-span-7 flex flex-col space-y-space-lg">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="tracking-wide">Sindh Civic Registry • Academic Demo</span>
+</div>
+<div class="space-y-space-sm">
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">
+              Vehicle Verification <br/>
+<span class="text-on-surface-variant font-medium">Made Simple.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              Verify vehicle records, track security number plates, and calculate official motor vehicle taxes through one authoritative digital public gateway.
+            </p>
+</div>
+<!-- Dual Call to Action -->
+<div class="flex flex-wrap items-center gap-space-md pt-2">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-lg shadow-primary/20 hover:bg-primary-container transition-all hover:-translate-y-0.5" href="#quick-search">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">verified</span>
+<span>Verify Vehicle</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-surface-container-low text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all" href="#services-matrix">
+<span>Explore Services</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+</div>
+<!-- Embedded Quick Search Module -->
+<div class="mt-4 p-space-md bg-surface-container-lowest rounded-xl shadow-md" id="quick-search">
+<!-- Tabs -->
+<div class="flex items-center gap-2 mb-space-md pb-2" role="tablist">
+<button class="search-tab-btn active px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary transition-colors flex items-center gap-1.5" id="tab-reg" onclick="switchSearchTab('reg')" type="button">
+<span class="material-symbols-outlined text-[16px]">pin</span>
+<span>By Registration No.</span>
+</button>
+<button class="search-tab-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" id="tab-cnic" onclick="switchSearchTab('cnic')" type="button">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span>By CNIC</span>
+</button>
+<button class="search-tab-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" id="tab-plate" onclick="switchSearchTab('plate')" type="button">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>Track Plate</span>
+</button>
+</div>
+<!-- Tab Inputs -->
+<form class="flex flex-col sm:flex-row gap-space-sm items-stretch" id="search-form">
+<div class="relative flex-1">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" id="search-icon">directions_car</span>
+</span>
+<input class="w-full pl-11 pr-4 py-3 bg-surface-container-low text-primary placeholder-on-surface-variant font-label-mono text-label-mono uppercase tracking-wider rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-[14px]" id="search-input" placeholder="e.g. BC-9421 or LEA-21-4902" required="" type="text"/>
+</div>
+<button class="px-6 py-3 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-colors shadow-sm" type="submit">
+<span>Check Now</span>
+<span class="material-symbols-outlined text-[18px]">search</span>
+</button>
+</form>
+<div class="mt-3 flex items-center justify-between text-body-sm text-on-surface-variant px-1 font-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">lock</span>
+                Official Secured SSL Protocol
+              </span>
+<span class="font-label-mono text-label-mono text-outline">Formats: ABC-123 | GS-5678</span>
+</div>
+</div>
+</div>
+<!-- Hero Visual Card (Official Sindh Smart RC Mockup) -->
+<div class="lg:col-span-5 relative mt-8 lg:mt-0">
+<div class="relative mx-auto max-w-md bg-surface-container-lowest rounded-2xl shadow-xl p-space-lg overflow-hidden transition-all duration-300 hover:shadow-2xl">
+<!-- Hologram & Provincial Header Bar -->
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">security</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary leading-tight">Digital Smart Card · Specimen</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Govt of Sindh • Motor Registration</div>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Active</span>
+</div>
+</div>
+<!-- Plate Number Strip -->
+<div class="mt-space-md py-3 px-4 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block">Registration Mark</span>
+<span class="font-headline-md text-headline-md text-primary tracking-widest font-bold">BC - 9421</span>
+</div>
+<div class="text-right">
+<span class="font-label-mono text-label-mono text-outline block">SERIES 2023</span>
+<span class="font-label-md text-label-md text-primary font-semibold">KARACHI SOUTH</span>
+</div>
+</div>
+<!-- Vehicle Specs Mosaic -->
+<div class="mt-space-md grid grid-cols-2 gap-space-sm font-body-sm text-body-sm">
+<div class="p-2.5 rounded-lg bg-surface-container">
+<div class="text-on-surface-variant font-label-md text-label-md">Vehicle Make / Model</div>
+<div class="font-title-md text-title-md text-primary truncate">Toyota Corolla Grande</div>
+<div class="text-outline font-label-mono text-label-mono text-[11px]">1798 CC • Sedan Petrol</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container">
+<div class="text-on-surface-variant font-label-md text-label-md">Registered Owner</div>
+<div class="font-title-md text-title-md text-primary truncate">Muhammad Ahsan *</div>
+<div class="text-outline font-label-mono text-label-mono text-[11px]">CNIC: 42201-*******-7</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container">
+<div class="text-on-surface-variant font-label-md text-label-md">Chassis No.</div>
+<div class="font-label-mono text-label-mono text-primary truncate font-bold">ZRE172-9182390</div>
+<div class="text-secondary font-label-md text-label-md flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Factory Match
+                </div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container">
+<div class="text-on-surface-variant font-label-md text-label-md">Tax Cleared Upto</div>
+<div class="font-title-md text-title-md text-secondary font-bold">30-JUN-2025</div>
+<div class="text-outline font-label-mono text-label-mono text-[11px]">Token Challan: Paid</div>
+</div>
+</div>
+<!-- QR Authentication Footer -->
+<div class="mt-space-md pt-3 border-t border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<!-- SVG QR Code Visual -->
+<div class="w-14 h-14 bg-primary p-1 rounded-lg flex items-center justify-center text-on-primary">
+<svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 0h4v2h-4v-2zm-4 0h2v2h-2v-2zm2 2h2v4h-2v-4zm2 2h2v2h-2v-2zm-6 0h2v2h-2v-2zm0-4h2v2h-2v-2zm6-6h2v4h-2V8zm-2 2h2v2h-2v-2zm2-4h2v2h-2V6z"></path>
+</svg>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary">Excise Cryptographic Seal</div>
+<div class="font-label-mono text-label-mono text-[11px] text-on-surface-variant">SHA256 • Verified Online</div>
+</div>
+</div>
+<div class="inline-flex flex-col items-end">
+<span class="px-2 py-0.5 rounded text-[11px] font-label-mono font-bold bg-primary text-secondary-fixed">CPLC CLEAR</span>
+<span class="text-outline text-[11px] font-body-sm mt-0.5">No Theft Alerts</span>
+</div>
+</div>
+</div>
+<!-- Micro Badge Floating Element -->
+<div class="hidden sm:flex absolute -bottom-5 -left-6 bg-surface-container-lowest px-4 py-2.5 rounded-xl shadow-lg items-center gap-3 border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span>
+<div>
+<div class="font-label-lg text-label-lg text-primary">Instant Authenticity</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Connected to Central Motor Vehicle Registry</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Platform Numeric KPI Statistics Strip -->
+<section class="w-full bg-primary text-on-primary py-space-lg relative">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter text-center lg:text-left">
+<div class="flex flex-col space-y-1">
+<span class="font-headline-xl text-headline-xl text-secondary-fixed font-bold tracking-tight">{{ '{:,}'.format(fleet_size) }}</span>
+<span class="font-title-md text-title-md text-on-primary">Vehicles Registered</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Provincial centralized ledger count</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-xl text-headline-xl text-primary-fixed font-bold tracking-tight">4</span>
+<span class="font-title-md text-title-md text-on-primary">Citizen Services</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Public and authorized lookups</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-xl text-headline-xl text-secondary-fixed font-bold tracking-tight">{{ '{:,}'.format(assessed) }}</span>
+<span class="font-title-md text-title-md text-on-primary">Tax Assessments</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Automated tokens computed annually</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-xl text-headline-xl text-primary-fixed font-bold tracking-tight">5 Cities</span>
+<span class="font-title-md text-title-md text-on-primary">Seeded Registry Cities</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Karachi, Hyd, Sukkur, Larkana, MPK, SBA</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Online Services Grid Section -->
+<section class="w-full py-space-xl bg-surface" id="services-matrix">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-xl">
+<span class="px-3 py-1 rounded-full bg-surface-container font-label-md text-label-md text-primary font-semibold mb-2">
+          Public E-Services
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+          Accessible Motor Vehicle Services
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          Instant public records, transparency checks, tracking pipelines, and fee estimations delivered without in-person queueing.
+        </p>
+</div>
+<!-- 4 Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md group-hover:bg-primary group-hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-[28px]">directions_car</span>
+</div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-primary">Online Vehicle Verification</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-mono bg-secondary-container text-on-secondary-container font-semibold">Instant</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Verify official registration details, chassis/engine numbers, vehicle make, and taxation status across Sindh Province.
+            </p>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container">
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" href="/verify">
+<span>Verify Vehicle</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md group-hover:bg-primary group-hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-[28px]">person_search</span>
+</div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-primary">Vehicle Verification From CNIC</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-mono bg-primary-fixed text-on-primary-fixed font-semibold">Citizen ID</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Authenticate authorized vehicle ownership and view all active motorised assets linked to your National ID card number.
+            </p>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container">
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" href="/owner/verify">
+<span>Verify by CNIC</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md group-hover:bg-primary group-hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-[28px]">crop_landscape</span>
+</div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-primary">Number Plate Status</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-mono bg-surface-container-high text-primary font-semibold">Security Plate</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Track manufacturing, dispatch, and delivery status of laser-etched, security-embossed computerized retro-reflective number plates.
+            </p>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container">
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" href="/plate-status">
+<span>Track Plate</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-space-md group-hover:bg-primary group-hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-[28px]">calculate</span>
+</div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-title-md text-title-md text-primary">Tax Calculator</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-mono bg-secondary-container text-on-secondary-container font-semibold">Fiscal 24-25</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Calculate estimated annual motor vehicle token tax, ownership transfer charges, engine CC tariffs, and registration surcharges accurately.
+            </p>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container">
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" href="/tax-calculator">
+<span>Calculate Tax</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section with Flow Indicator -->
+<section class="w-full py-space-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-xl">
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-md text-label-md text-primary font-semibold mb-2">
+          Transparent Process
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+          How Verification Works in 3 Steps
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          Effortlessly complete full-spectrum verification through real-time cross-checking with excise and law enforcement records.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter relative">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<span class="w-10 h-10 rounded-full bg-primary text-secondary-fixed font-headline-sm text-headline-sm flex items-center justify-center font-bold">
+              01
+            </span>
+<span class="material-symbols-outlined text-[28px] text-on-surface-variant">keyboard</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary">Enter Vehicle or Citizen Details</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 flex-1">
+            Input the state license registration number (e.g., <code class="font-label-mono text-primary font-bold">LEA-21-4902</code> or <code class="font-label-mono text-primary font-bold">BC-9421</code>) or your 13-digit national CNIC without dashes.
+          </p>
+<div class="mt-4 pt-3 border-t border-surface-container font-label-md text-label-md text-outline">
+            Instant Input Validation Check
+          </div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<span class="w-10 h-10 rounded-full bg-primary text-secondary-fixed font-headline-sm text-headline-sm flex items-center justify-center font-bold">
+              02
+            </span>
+<span class="material-symbols-outlined text-[28px] text-on-surface-variant">database</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary">Instant Central Database Query</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 flex-1">
+            The platform queries the Sindh Motor Registration repository, CPLC theft tracking system, and Provincial Tax Assessment gateways simultaneously.
+          </p>
+<div class="mt-4 pt-3 border-t border-surface-container font-label-md text-label-md text-outline">
+            Sub-second Encrypted Response
+          </div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<span class="w-10 h-10 rounded-full bg-primary text-secondary-fixed font-headline-sm text-headline-sm flex items-center justify-center font-bold">
+              03
+            </span>
+<span class="material-symbols-outlined text-[28px] text-on-surface-variant">verified</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary">View & Download Verified Record</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 flex-1">
+            Inspect verified chassis and engine numbers, taxation validity stamps, and print or export an official cryptographically secure PDF verification dossier.
+          </p>
+<div class="mt-4 pt-3 border-t border-surface-container font-label-md text-label-md text-outline">
+            Digital Watermarked Certificate
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits of Online Vehicle Verification Section -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Visual Presentation -->
+<div class="lg:col-span-5 space-y-space-md">
+<div class="bg-primary text-on-primary p-space-lg rounded-2xl shadow-xl space-y-space-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[30px]">policy</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-primary">Anti-Fraud Protection</div>
+<div class="font-body-sm text-body-sm text-on-primary-container">Integrated with CPLC Sindh</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+              Every query instantly cross-references active provincial crime alerts, reported vehicle snatchings, and registration liens before purchase agreements are executed.
+            </p>
+<div class="p-3 rounded-lg bg-primary-container/80 flex items-center justify-between font-label-md text-label-md text-primary-fixed">
+<span>Provincial Stolen Status</span>
+<span class="text-secondary-fixed flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Live Synchronized
+              </span>
+</div>
+</div>
+<!-- Divisional Civic Photo Card -->
+<div class="relative rounded-2xl overflow-hidden shadow-md h-52 bg-cover bg-center" data-alt="Modern high-tech civic transport operations center with excise officers in uniform monitoring digital displays of vehicle registries in Karachi Sindh Pakistan. Crisp corporate lighting with deep navy and subtle teal ambiance." style="background-image: url(/static/stitch/service-centre.jpg)">
+<div class="absolute inset-0 bg-primary/75 p-space-md flex flex-col justify-end text-on-primary">
+<span class="font-label-md text-label-md text-secondary-fixed">Public Safety Standard</span>
+<span class="font-title-md text-title-md">Protecting buyers from illegal engine tampered and cloned vehicles.</span>
+</div>
+</div>
+</div>
+<!-- Four Key Benefits -->
+<div class="lg:col-span-7 flex flex-col space-y-space-md">
+<div class="space-y-space-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container font-label-md text-label-md text-primary font-semibold">
+              Public Consumer Protection
+            </span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+              Why Online Verification is Critical Prior to Transaction
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Sindh Motor Vehicles Ordinance mandates verification of legal authority, tax compliance, and chassis authenticity prior to legal change of hands.
+            </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-2">
+<!-- Benefit 1 -->
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary">100% Legal Ownership Clarity</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Ascertain legitimate registered owner name, preventing unauthorized open-letter sales and counterfeit registration books.
+              </p>
+</div>
+<!-- Benefit 2 -->
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary">Tax Clearance & Penalty Transparency</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                View overdue token dues, late payment penalties, and municipal levy liabilities before negotiating sales figures.
+              </p>
+</div>
+<!-- Benefit 3 -->
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[24px]">fingerprint</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary">Anti-Fraud & Stolen Asset Alerts</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Guaranteed real-time integration with Police & CPLC records detects snatched, impounded, or court-disputed vehicles instantly.
+              </p>
+</div>
+<!-- Benefit 4 -->
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[24px]">devices</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary">Paperless Civic Convenience</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                No need to travel to Civic Centre or Excise complexes for preliminary verification; available 24/7 on desktop and mobile.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive FAQ Accordion -->
+<section class="w-full py-space-xl bg-surface-container-low">
+<div class="max-w-4xl mx-auto px-gutter">
+<div class="flex flex-col items-center text-center mb-space-xl">
+<span class="px-3 py-1 rounded-full bg-surface-container-high font-label-md text-label-md text-primary font-semibold mb-2">
+          Citizen Help Center
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-primary">
+          Frequently Asked Questions
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Everything you need to know about official vehicle checks, security plates, and taxation.
+        </p>
+</div>
+<div class="space-y-space-sm" id="faq-accordion">
+<!-- FAQ 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full px-space-lg py-4 text-left flex items-center justify-between font-title-md text-title-md text-primary hover:bg-surface-container-low transition-colors" onclick="toggleFaq('faq-1')" type="button">
+<span>What documents or details are required to verify a vehicle online?</span>
+<span class="material-symbols-outlined text-[22px] text-outline transition-transform duration-200" id="faq-icon-faq-1">expand_more</span>
+</button>
+<div class="hidden px-space-lg pb-space-md font-body-md text-body-md text-on-surface-variant" id="faq-content-faq-1">
+            To perform a basic verification, you only need the official vehicle registration number (e.g., <code class="font-label-mono text-primary font-semibold">ABC-123</code> or <code class="font-label-mono text-primary font-semibold">GS-9821</code>). If you wish to query multiple vehicles registered under your own name, you will need your valid 13-digit Computerized National Identity Card (CNIC) number.
+          </div>
+</div>
+<!-- FAQ 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full px-space-lg py-4 text-left flex items-center justify-between font-title-md text-title-md text-primary hover:bg-surface-container-low transition-colors" onclick="toggleFaq('faq-2')" type="button">
+<span>Can I check ownership status if the vehicle has an outstanding tax challan?</span>
+<span class="material-symbols-outlined text-[22px] text-outline transition-transform duration-200" id="faq-icon-faq-2">expand_more</span>
+</button>
+<div class="hidden px-space-lg pb-space-md font-body-md text-body-md text-on-surface-variant" id="faq-content-faq-2">
+            Yes. The system will display the current legal ownership details alongside an amber or red alert indicating the exact unpaid fiscal tax years, overdue token tax balance, and applicable provincial late-payment surcharge.
+          </div>
+</div>
+<!-- FAQ 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full px-space-lg py-4 text-left flex items-center justify-between font-title-md text-title-md text-primary hover:bg-surface-container-low transition-colors" onclick="toggleFaq('faq-3')" type="button">
+<span>How long does it take to receive a computerized security number plate in Karachi?</span>
+<span class="material-symbols-outlined text-[22px] text-outline transition-transform duration-200" id="faq-icon-faq-3">expand_more</span>
+</button>
+<div class="hidden px-space-lg pb-space-md font-body-md text-body-md text-on-surface-variant" id="faq-content-faq-3">
+            Security number plates with laser barcodes and retro-reflective provincial embossing generally require 10 to 14 business days from the date of biometric fee submission. You can monitor the precise manufacturing and courier stage using our 'Number Plate Status' tracking tab.
+          </div>
+</div>
+<!-- FAQ 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full px-space-lg py-4 text-left flex items-center justify-between font-title-md text-title-md text-primary hover:bg-surface-container-low transition-colors" onclick="toggleFaq('faq-4')" type="button">
+<span>Is the online verification certificate legally admissible in court or during sale?</span>
+<span class="material-symbols-outlined text-[22px] text-outline transition-transform duration-200" id="faq-icon-faq-4">expand_more</span>
+</button>
+<div class="hidden px-space-lg pb-space-md font-body-md text-body-md text-on-surface-variant" id="faq-content-faq-4">
+            The verification printout carries an authenticated QR code and official validation timestamp recognized for preliminary transactional due diligence. For full title transfer or dispute resolution in a court of law, a certified Motor Registration Book or digital Smart Card issued by the Motor Registering Authority remains the definitive statutory document.
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Official Citizen Support Banner -->
+<section class="w-full bg-primary-container text-on-primary py-space-xl">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="bg-primary rounded-2xl p-space-lg lg:p-space-xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-14 h-14 rounded-2xl bg-secondary flex-shrink-0 flex items-center justify-center text-on-secondary shadow-md">
+<span class="material-symbols-outlined text-[32px]">support_agent</span>
+</div>
+<div class="space-y-1">
+<div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">
+              Toll-Free Assistance
+            </div>
+<h3 class="font-headline-md text-headline-md text-on-primary">Need Verification Help or Discrepancy Rectification?</h3>
+<p class="font-body-md text-body-md text-on-primary-container max-w-xl">
+              If your vehicle chassis record does not match, or an unauthorized ownership record is discovered, contact the Excise Central Grievance Desk immediately.
+            </p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full lg:w-auto">
+<a class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-colors" href="tel:111746341">
+<span class="material-symbols-outlined text-[20px]">phone_in_talk</span>
+<span>Dial 111-746-341</span>
+</a>
+<button class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" data-notice="This service is not available in the academic demo." type="button">
+            Lodge Grievance
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Tax Calculator Modal (Hidden by Default) -->
+
+<!-- Search Result Simulated Notification Modal -->
+
+<!-- Client-Side Micro-Interactivity Script -->
+
+</div></main>{% include 'stitch/footer.html' %}
+{% endblock %}

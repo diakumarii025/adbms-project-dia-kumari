@@ -1,0 +1,461 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Online Vehicle Verification{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-body-md text-on-surface antialiased design-vehicle{% endblock %}
+{% block content %}
+{% include 'stitch/header.html' %}<main class="w-full pt-[120px] bg-surface min-h-[calc(100vh-120px)]"><div class="flex flex-col w-full">
+<!-- Top Command Ribbon / Breadcrumb Area -->
+<section class="w-full bg-surface-container-low px-gutter py-space-md">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="home" href="/">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span>Home</span>
+</a>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Services</span>
+<span class="material-symbols-outlined text-[14px] text-outline-variant">chevron_right</span>
+<span class="text-primary font-semibold">Online Vehicle Verification</span>
+</nav>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<span class="flex h-2 w-2 rounded-full bg-secondary"></span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">Live Gateway Sync: Active (Sindh Central Node 01)</span>
+</div>
+</div>
+</section>
+<!-- Hero Header & High-Authority Search Station -->
+<section class="relative w-full bg-surface-container-lowest px-gutter py-space-xl overflow-hidden shadow-sm">
+<!-- Atmospheric Ambient Glow Rings -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/4 -bottom-32 w-80 h-80 rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="max-w-3xl mb-space-lg">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md mb-space-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+<span>Official Public Verification Gateway</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">Online Vehicle Verification</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+          Search and verify official registration, ownership, and tax records for vehicles registered in Sindh.
+        </p>
+</div>
+<!-- Main Search Card Elevation -->
+<div class="bg-surface-container-low rounded-xl p-space-md md:p-space-lg shadow-md max-w-5xl">
+<!-- Vehicle Type Filter Pills -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md pb-space-md">
+<div class="flex items-center gap-space-xs p-1 bg-surface-container rounded-lg">
+<button class="vehicle-toggle-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-all flex items-center gap-space-xs" id="tab-two-wheeler" type="button">
+<span class="material-symbols-outlined text-[18px]">two_wheeler</span>
+<span>Two Wheeler (Motorcycle / Scooter)</span>
+</button>
+<button class="vehicle-toggle-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-primary text-on-primary shadow-sm flex items-center gap-space-xs" id="tab-four-wheeler" type="button">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span>Four Wheeler / Commercial (Car / Van / Bus)</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">shield</span>
+<span>NADRA & Excise Verified System</span>
+</div>
+</div>
+<!-- Search Input Matrix -->
+<form class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-end pt-space-xs" id="vehicleSearchForm" method="get">
+<!-- District Dropdown -->
+<div class="md:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-primary flex items-center gap-1" for="districtPrefix">
+<span>District Prefix</span>
+<span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-secondary-fixed transition-all cursor-pointer" id="districtPrefix" name="city"><option value="" {% if request.values.get('city') == '' %}selected{% endif %}>All Sindh districts</option>
+<option value="Karachi" {% if request.values.get('city') == 'Karachi' %}selected{% endif %}>Karachi</option>
+<option value="Hyderabad" {% if request.values.get('city') == 'Hyderabad' %}selected{% endif %}>Hyderabad</option>
+<option value="Sukkur" {% if request.values.get('city') == 'Sukkur' %}selected{% endif %}>Sukkur</option>
+<option value="Larkana" {% if request.values.get('city') == 'Larkana' %}selected{% endif %}>Larkana</option>
+<option value="Mirpurkhas" {% if request.values.get('city') == 'Mirpurkhas' %}selected{% endif %}>Mirpurkhas</option></select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Registration Input -->
+<div class="md:col-span-6 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-primary flex items-center gap-1" for="regNumberInput">
+<span>Vehicle Registration Number</span>
+<span class="text-error">*</span>
+</label>
+<span class="font-label-md text-label-md text-on-surface-variant">e.g., BC-9421 or KHI-2023-8821</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-primary text-[20px]">tag</span>
+<input class="w-full h-12 bg-surface-container-lowest text-primary font-headline-sm text-headline-sm tracking-wider uppercase rounded-lg pl-11 pr-4 focus:outline-none focus:ring-2 focus:ring-secondary-fixed placeholder:text-outline/70 placeholder:text-body-md placeholder:font-body-md placeholder:normal-case transition-all" id="regNumberInput" name="reg" placeholder="Enter Registration Mark (e.g. BC-9421)" required="" type="text" value="{{ reg }}"/>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="md:col-span-3">
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow transition-all active:scale-[0.99]" type="submit">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">search</span>
+<span>Search Vehicle</span>
+</button>
+</div>
+<input type="hidden" name="category" id="vehicle-category" value="{{ request.args.get('category', '') }}"></form>
+<!-- Informative Helper Banner -->
+<div class="mt-space-md pt-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs text-on-surface-variant font-body-sm text-body-sm bg-surface-container-high/60 rounded-lg p-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">sync</span>
+<span>Official data synchronized with Sindh Excise & Taxation Central Database (Updated 3 mins ago).</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="hover:text-primary cursor-pointer underline" onclick="fillSample('DEMO-123')">Demo: Active Record</span>
+<span class="text-outline-variant">•</span>
+<span class="hover:text-primary cursor-pointer underline" onclick="fillSample('ZZ-0000')">Demo: Not Found</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Search States Container -->
+<main class="w-full max-w-7xl mx-auto px-gutter py-space-xl flex flex-col gap-space-xl">
+<!-- State 1: Active Verified Vehicle Record Display Card -->
+{% if not notice %}<section class="w-full flex flex-col gap-space-lg" id="verifiedCardSection">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary/15 text-secondary">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Official Motor Vehicle Registry Dossier</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Registration reference: SVMVS / {{ reg }}</p>
+</div>
+</div>
+<!-- Official Seal Pill -->
+<div class="self-start md:self-auto inline-flex items-center gap-2 bg-secondary text-on-secondary px-space-md py-1.5 rounded-full font-label-lg text-label-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>✓ VERIFIED RECORD - DEMO REGISTRY</span>
+</div>
+</div>
+<!-- Main Dossier Presentation Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Official License Plate Display & Visual Asset -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Metallic High-Relief License Plate Artifact -->
+<div class="relative bg-gradient-to-b from-surface-container to-surface-container-high p- space-md p-6 rounded-xl shadow-md flex flex-col items-center justify-center text-center overflow-hidden">
+<!-- Security Hologram Ribbon -->
+<div class="w-full flex items-center justify-between pb-3 text-on-surface-variant font-label-mono text-label-mono">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[16px] text-secondary">security</span> SINDH
+              </span>
+<span class="text-[11px] tracking-widest text-on-surface-variant">{{ v.vehicle_type|upper }}</span>
+<span class="font-semibold text-primary">GOVT OF SINDH</span>
+</div>
+<!-- Embossed Metallic Plate Frame -->
+<div class="w-full bg-gradient-to-r from-surface-container-lowest via-surface-bright to-surface-container-lowest rounded-lg py-5 px-6 shadow-inner relative flex flex-col items-center justify-center">
+<div class="absolute top-2 left-3 w-2 h-2 rounded-full bg-outline-variant/60 shadow-inner"></div>
+<div class="absolute top-2 right-3 w-2 h-2 rounded-full bg-outline-variant/60 shadow-inner"></div>
+<div class="absolute bottom-2 left-3 w-2 h-2 rounded-full bg-outline-variant/60 shadow-inner"></div>
+<div class="absolute bottom-2 right-3 w-2 h-2 rounded-full bg-outline-variant/60 shadow-inner"></div>
+<div class="text-[10px] tracking-[0.25em] font-label-mono text-on-surface-variant font-bold mb-1">PROVINCE OF SINDH</div>
+<div class="font-headline-xl text-[44px] leading-tight font-extrabold text-primary tracking-widest uppercase">{{ reg }}</div>
+<div class="text-[11px] font-label-mono text-secondary tracking-widest font-semibold mt-1">{{ city|upper }} DIVISION</div>
+</div>
+<!-- QR Code Security Hologram Mini-box -->
+<div class="w-full mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-surface-container-lowest p-1 rounded shadow-sm flex items-center justify-center">
+<!-- Inline SVG QR Placeholder Code -->
+<svg class="w-8 h-8 text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 2h2v4h-2v-4zm-4-4h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h4v2h-4v-2zm0 6h4v2h-4v-2zm-4 0h2v2h-2v-2z"></path>
+</svg>
+</div>
+<div class="text-left">
+<div class="text-primary font-semibold">Registry specimen</div>
+<div class="text-[11px]">Demo registration card</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary font-semibold text-[11px]">DEMO RECORD</span>
+</div>
+</div>
+<!-- Vehicle Thumbnail Card Placeholder -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span>Catalog Registry Reference</span>
+<span class="text-primary font-semibold">Catalog image</span>
+</div>
+<div class="w-full h-44 rounded-lg overflow-hidden bg-surface-container relative">
+<img alt="Illustrative catalog vehicle" class="w-full h-full object-cover" data-alt="High resolution clean studio photograph of a white Toyota Corolla Altis Grande sedan 2022 model, front-quarter 45-degree angle, polished exterior, neutral corporate lighting, white background, official commercial catalog style." src="/static/stitch/reference-car.jpg"/>
+<div class="absolute bottom-2 left-2 bg-primary/90 text-on-primary px-2 py-1 rounded text-[11px] font-label-mono">Illustrative catalog photograph</div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant pt-1">
+<span>Class: {{ v.vehicle_type }}</span>
+<span>Model: {{ v.model }}</span>
+</div>
+</div>
+<!-- Quick Compliance Summary Alert -->
+<div class="bg-secondary-container/20 rounded-xl p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-secondary mt-0.5">verified</span>
+<div class="space-y-1">
+<div class="font-title-md text-title-md text-primary">Registry verification</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active registration found in the academic vehicle registry. Police clearance is not assessed.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Structured Key-Value Metric Dossier -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Vehicle Metadata Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Card Header Ribbon -->
+<div class="bg-surface-container px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">directions_car</span>
+<span class="font-title-md text-title-md text-primary">Primary Vehicle Identification Specifications</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">SRC: EXCISE-REG-2022</span>
+</div>
+<!-- Two-Column Grid Key-Values -->
+<div class="p-space-lg grid grid-cols-1 sm:grid-cols-2 gap-x-space-xl gap-y-space-md">
+<!-- Item -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Manufacturer / Assembler</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">{{ v.manufacturer }}</span>
+</div>
+<!-- Item -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Vehicle Model & Variant</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">{{ v.model }}</span>
+</div>
+<!-- Item -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Manufacturing Year</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">{{ v.year }}</span>
+</div>
+<!-- Item -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Registration Date</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">{{ v.registration_date }} (Active)</span>
+</div>
+<!-- Item -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Body Color / Finish</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="w-3.5 h-3.5 rounded-full bg-white shadow-sm inline-block"></span>
+<span class="font-title-md text-title-md text-primary">{{ v.color }}</span>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Engine Displacement Capacity</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">{{ v.engine_cc }} cc</span>
+</div>
+<!-- Item: Masked Chassis -->
+<div class="flex flex-col bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Chassis Number</span>
+<span class="text-[11px] font-label-mono text-secondary">ENCRYPTED</span>
+</div>
+<div class="font-title-md text-title-md text-primary font-mono mt-0.5 tracking-wider">Not published</div>
+</div>
+<!-- Item: Masked Engine -->
+<div class="flex flex-col bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Engine Serial Number</span>
+<span class="text-[11px] font-label-mono text-secondary">ENCRYPTED</span>
+</div>
+<div class="font-title-md text-title-md text-primary font-mono mt-0.5 tracking-wider">Not published</div>
+</div>
+<!-- Item: Horsepower & Seating -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Seating Capacity</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">Not recorded</span>
+</div>
+<!-- Item: Wheelbase -->
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Tax Category Bracket</span>
+<span class="font-title-md text-title-md text-primary mt-0.5">{{ v.vehicle_type }}</span>
+</div>
+</div>
+</div>
+<!-- Ownership & Regulatory Identity Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">person_check</span>
+<span class="font-title-md text-title-md text-primary">Registered Ownership & Privacy Shielded Record</span>
+</div>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-[14px]">lock</span> Data Protection Act 2023
+              </span>
+</div>
+<div class="p-space-lg grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Registered Owner Name</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-wide mt-0.5">Private record</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Primary individual title holder</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Owner National ID (CNIC)</span>
+<span class="font-headline-sm text-headline-sm text-primary font-mono tracking-wider mt-0.5">Restricted to owner</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Registered district: {{ city }}</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Finance / Hypothecation Status</span>
+<div class="inline-flex items-center gap-1.5 mt-1 text-primary font-semibold">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Not recorded</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Smart Card Dispatch Status</span>
+<div class="inline-flex items-center gap-1.5 mt-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[18px] text-secondary">mark_email_read</span>
+<span>Not recorded</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fiscal Clearance & Motor Vehicle Tax Status Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary">payments</span>
+<span class="font-title-md text-title-md text-primary">Provincial Tax & Motor Vehicle Assessment</span>
+</div>
+<div class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary/15 text-secondary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>{{ v.tax_status }}</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-gradient-to-r from-surface-container-lowest via-surface-container-low to-surface-container-lowest">
+<div class="space-y-1">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Annual Road Tax Validated Until</span>
+<div class="font-headline-md text-headline-md text-secondary font-bold flex items-center gap-space-xs">
+<span>{{ v.tax_status|upper }} · {{ year }}</span>
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 text-body-sm font-body-sm text-on-surface-variant pt-1">
+<span>Voucher Reference: <strong class="text-primary font-mono">{{ tax._id if tax else '—' }}</strong></span>
+<span>Payment Gateway: <strong class="text-primary">Academic ledger</strong></span>
+<span>Bank: <strong class="text-primary">Not applicable</strong></span>
+</div>
+</div>
+<!-- Mini Challan Breakdown Gauge -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex items-center gap-space-md min-w-[220px]">
+<div class="w-12 h-12 rounded-full bg-secondary/10 text-secondary flex items-center justify-center font-bold text-headline-sm">{{ ((100*tax.paid_amount/tax.tax_amount)|round|int|string)+'%' if tax else '—' }}</div>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface-variant">Outstanding Arrears</span>
+<span class="font-headline-sm text-headline-sm text-primary">{{ 'PKR {:,}'.format(tax.tax_amount-tax.paid_amount) if tax else 'No assessment' }}</span>
+<span class="text-[11px] text-secondary font-medium">Current assessment</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Official Action Buttons Command Bar -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-wrap items-center justify-between gap-space-sm shadow-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all flex items-center gap-space-xs shadow-sm" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Print Verification Slip</span>
+</button>
+<button class="px-space-md py-2.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-lg text-label-lg transition-all flex items-center gap-space-xs shadow" onclick="simulateDownload()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Save Demo Report (PDF)</span>
+</button>
+</div>
+<div class="flex items-center gap-space-md font-label-md text-label-md">
+<a class="text-primary hover:text-secondary flex items-center gap-1 transition-colors" data-path="tax-calculator" href="/tax-calculator">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span>Calculate Next Year Tax</span>
+</a>
+<button class="text-on-surface-variant hover:text-primary transition-colors underline" onclick="resetSearchState()" type="button">
+                Verify Another Vehicle
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>{% endif %}
+<!-- State 2 / Toggleable Preview: Error & 'Record Not Found' Simulation View -->
+<section class="w-full flex flex-col gap-space-md" id="notFoundCardSection">
+<!-- Section Header with Accordion/Toggle Controls -->
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs text-primary font-title-md text-title-md">
+<span class="material-symbols-outlined text-[20px] text-error">info</span>
+<span>Simulation View: Unregistered / Not Found State Mockup</span>
+</div>
+<button class="font-label-md text-label-md text-primary flex items-center gap-1 hover:underline" onclick="toggleErrorAccordion()" type="button">
+<span id="errorAccordionToggleText">Show Preview State</span>
+<span class="material-symbols-outlined text-[18px]" id="errorAccordionToggleIcon">expand_more</span>
+</button>
+</div>
+<!-- Collapsible Error Banner Container -->
+<div class="transition-all duration-300 {{ 'hidden' if not notice }}" id="errorStateContent">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-md flex flex-col md:flex-row items-start gap-space-lg">
+<div class="w-16 h-16 rounded-2xl bg-error-container/40 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[36px]">car_crash</span>
+</div>
+<div class="flex-1 space-y-space-md">
+<div>
+<div class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label-md text-label-md mb-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>REGISTRATION RECORD NOT LOCATED</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">{{ notice or 'No Registered Vehicle Found for Specified Query' }}</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                The registration mark <span class="font-mono font-bold text-primary">{{ reg }}</span> does not match any authenticated record in the Central Sindh Motor Registry or is currently undergoing administrative processing.
+              </p>
+</div>
+<!-- Resolution Guidelines Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary font-semibold font-title-md text-title-md">
+<span class="material-symbols-outlined text-[18px] text-secondary">spellcheck</span>
+<span>1. Verify Plate Format</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ensure hyphens are present without extra spaces (e.g., <code class="font-mono text-primary">KHI-18-9042</code> or standard alphabet-numerical sequence <code class="font-mono text-primary">LEA-14-1290</code>).</p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary font-semibold font-title-md text-title-md">
+<span class="material-symbols-outlined text-[18px] text-secondary">pending_actions</span>
+<span>2. Fresh / Newly Imported</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vehicles cleared at Karachi Port or newly invoiced via local OEMs require 3-5 business days for master database index propagation.</p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary font-semibold font-title-md text-title-md">
+<span class="material-symbols-outlined text-[18px] text-secondary">domain</span>
+<span>3. Civic Desk Support</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Visit Civic Centre (Karachi) or your regional Divisional Motor Registration Authority with the physical Form 'F' sales certificate.</p>
+</div>
+</div>
+<!-- Error State Recovery Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all" onclick="fillSample('DEMO-123'); triggerSearch();" type="button">Try Verified Example (DEMO-123)</button>
+<a class="px-space-md py-2 bg-surface-container-high text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-all flex items-center gap-1" data-notice="This service is not available in the academic demo." data-path="citizen-grievances" href="#service-notice">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span>Submit Verification Discrepancy Ticket</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Provincial Advisory Notice Card -->
+<section class="w-full bg-primary-container text-on-primary rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md max-w-4xl">
+<span class="material-symbols-outlined text-[32px] text-secondary-fixed shrink-0 mt-0.5">policy</span>
+<div>
+<h4 class="font-title-md text-title-md text-on-primary font-bold">Sindh Motor Vehicles Ordinance Legal Precaution</h4>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-1">
+              Transfer of vehicle ownership is mandatory within 30 days of purchase under Section 31 of Sindh Motor Vehicles Ordinance. Operating a motorized vehicle with duplicate or unverified registration plates constitutes a non-bailable offense under provincial security directives. Always verify physical chassis number against this digital credential.
+            </p>
+</div>
+</div>
+<div class="shrink-0 flex md:flex-col items-center gap-space-xs">
+<span class="font-label-mono text-label-mono text-secondary-fixed">Helpline 111-746-341</span>
+<span class="font-body-sm text-body-sm text-on-primary-container text-[12px]">Mon–Fri 9am–5pm</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+</main>{% include 'stitch/footer.html' %}
+{% endblock %}

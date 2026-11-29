@@ -1,0 +1,392 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Number Plate Status{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-body-md text-on-surface antialiased design-plate{% endblock %}
+{% block content %}
+{% include 'stitch/header.html' %}<main class="w-full pt-[120px] bg-surface min-h-[calc(100vh-120px)]"><div class="flex flex-col w-full">
+<!-- Top Navigation Context / Ambient Background -->
+<section class="relative w-full bg-surface-container-low overflow-hidden py-space-xl">
+<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-secondary-fixed/15 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -left-20 w-80 h-80 rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-gutter relative z-10">
+<!-- Breadcrumb Bar -->
+<nav class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant mb-space-md">
+<a class="hover:text-primary transition-colors" href="/">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface-variant">Services</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Number Plate Status</span>
+</nav>
+<!-- Section Title & Meta Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-3xl">
+<div class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified</span>
+<span>Official Sindh Security Plates Registry</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">
+            Track Number Plate Status
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Real-time tracking of security-embossed computerized number plate manufacturing, dispatch, and delivery across Sindh excise hubs.
+          </p>
+</div>
+<div class="hidden md:flex flex-col items-end gap-1">
+<span class="font-label-mono text-label-mono text-on-surface-variant">SECURE DISPATCH ENGINE</span>
+<div class="flex items-center gap-2 px-space-sm py-1 bg-surface rounded-lg shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-primary font-semibold">Manufacturing Line Active</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Query Lookup Bar Section -->
+<section class="max-w-7xl mx-auto px-gutter -mt-8 relative z-20 w-full mb-space-xl">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl p-space-md md:p-space-lg transition-all duration-300">
+<form class="flex flex-col lg:flex-row items-stretch lg:items-end gap-space-md" id="trackingForm" method="get">
+<div class="flex-1 space-y-1.5">
+<label class="block font-label-lg text-label-lg text-primary font-semibold" for="plateQuery">
+            Vehicle Registration Number or Tracking ID
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[22px]">badge</span>
+<input class="w-full pl-11 pr-4 py-3.5 bg-surface-container-low rounded-lg font-label-mono text-title-md text-primary placeholder:text-outline uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" id="plateQuery" name="reg" placeholder="e.g. AFT-9042 or NP-KHI-2024-55102" required="" type="text" value="{{ reg }}"/>
+</div>
+</div>
+<div class="w-full lg:w-64 space-y-1.5">
+<label class="block font-label-lg text-label-lg text-primary font-semibold" for="vehicleClassSelect">
+            Plate Category
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">directions_car</span>
+<select class="w-full pl-10 pr-8 py-3.5 bg-surface-container-low rounded-lg font-label-md text-label-md text-primary appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" id="vehicleClassSelect" name="category"><option value="" {% if request.values.get('category') == '' %}selected{% endif %}>All vehicle categories</option>
+<option value="Four Wheeler" {% if request.values.get('category') == 'Four Wheeler' %}selected{% endif %}>Four Wheeler</option>
+<option value="Motorcycle" {% if request.values.get('category') == 'Motorcycle' %}selected{% endif %}>Motorcycle</option>
+<option value="Commercial Goods" {% if request.values.get('category') == 'Commercial Goods' %}selected{% endif %}>Commercial Goods</option>
+<option value="Public Transport" {% if request.values.get('category') == 'Public Transport' %}selected{% endif %}>Public Transport</option></select>
+<span class="material-symbols-outlined absolute right-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<button class="h-12 px-space-lg bg-primary text-on-primary rounded-lg font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs shadow-md hover:bg-primary-container active:scale-[0.98] transition-all" type="submit">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">search</span>
+<span>Track Number Plate</span>
+</button>
+</form>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between text-body-sm text-on-surface-variant gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+<span>Security RFID/QR-embedded license plates are issued under Motor Vehicle Rules 2024.</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-mono text-label-mono">Sample:</span>
+<button class="text-primary font-label-md text-label-md underline hover:text-secondary" onclick="quickFill('DEMO-123')" type="button">DEMO-123</button>
+<button class="text-primary font-label-md text-label-md underline hover:text-secondary" onclick="quickFill('DEMO-124')" type="button">DEMO-124</button>
+<button class="text-primary font-label-md text-label-md underline hover:text-secondary" onclick="quickFill('DEMO-125')" type="button">DEMO-125</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Tracking Content & Visual Preview (Main Core) -->
+{% if not notice %}<section class="max-w-7xl mx-auto px-gutter w-full pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Primary Left Column: Status Overview, Graphic Plate Preview & Stepper Timeline -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Application Core Header Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-mono text-label-mono text-on-surface-variant tracking-wider uppercase">Application file · {{ reg }}</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">{{ city }} Division</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mt-1">
+                Plate Reg No: <span class="font-label-mono tracking-wide text-primary">{{ reg }}</span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">{{ v.vehicle_type }} — Security plate digital replica</p>
+</div>
+<!-- Current Stage Badge with Pulse Effect -->
+<div class="flex flex-col items-start sm:items-end">
+<span class="font-label-mono text-label-mono text-on-surface-variant mb-1">CURRENT STATUS</span>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg shadow-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span>{{ plate.status }}</span>
+</div>
+</div>
+</div>
+<!-- Quick Metrics Ribbon -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-sm pt-space-sm">
+<div class="p-space-sm bg-surface-container-low rounded-lg">
+<span class="block font-label-md text-label-md text-on-surface-variant">Application Submitted</span>
+<span class="font-title-md text-title-md text-primary font-semibold">{{ plate.application_date }}</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg">
+<span class="block font-label-md text-label-md text-on-surface-variant">Security Batch ID</span>
+<span class="font-label-mono text-title-md text-primary">{{ reg }}</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg col-span-2 sm:col-span-1">
+<span class="block font-label-md text-label-md text-on-surface-variant">Last Audit Update</span>
+<span class="font-title-md text-title-md text-primary font-semibold">{{ plate.delivery_date or 'Not recorded' }}</span>
+</div>
+</div>
+<!-- Realistic Computerized Number Plate Visual Preview -->
+<div class="mt-space-lg p-space-md bg-surface-container rounded-xl flex flex-col items-center justify-center">
+<div class="w-full flex items-center justify-between mb-space-sm px-1">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px] text-secondary">visibility</span>
+<span>Physical Security Plate Digital Replica</span>
+</div>
+<span class="font-label-mono text-label-mono bg-surface-container-lowest px-2 py-0.5 rounded text-on-surface-variant">1:1 Physical Specs (520 × 110 mm)</span>
+</div>
+<!-- Number Plate Realistic Card Container -->
+<div class="w-full max-w-xl bg-surface-container-lowest rounded-lg shadow-xl p-2 relative overflow-hidden transition-transform duration-300 hover:scale-[1.01]">
+<!-- Retroreflective micro-texture simulated through CSS -->
+<div class="w-full rounded-md bg-white p-3.5 flex flex-col justify-between relative shadow-inner">
+<!-- Plate Header Top Band: Sindh Official Stripe -->
+<div class="w-full flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<!-- Laser Hologram Badge Representation -->
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-tertiary-fixed via-secondary-fixed to-primary-fixed flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[16px] text-primary">security</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm tracking-widest text-primary font-extrabold uppercase leading-none block">SINDH</span>
+<span class="font-label-mono text-[10px] text-outline uppercase tracking-wider block">GOVT OF SINDH MOTOR VEHICLES</span>
+</div>
+</div>
+<!-- Tax Token Hologram & Laser Microcode -->
+<div class="flex items-center gap-3">
+<div class="flex flex-col items-end">
+<span class="font-label-mono text-[10px] font-bold text-secondary uppercase bg-secondary-container/50 px-1.5 py-0.5 rounded">DEMO REGISTRY</span>
+<span class="font-label-mono text-[9px] text-outline mt-0.5">AUTH: ET&NC-SEC-PLATE</span>
+</div>
+<!-- Official Provincial Emblem Mock -->
+<div class="w-7 h-7 rounded bg-primary-container flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</div>
+</div>
+</div>
+<!-- Center Embossed License Number -->
+<div class="my-4 py-2 bg-gradient-to-b from-gray-50 via-white to-gray-100 rounded flex items-center justify-center shadow-inner relative">
+<span class="font-headline-xl text-[44px] md:text-[54px] leading-none tracking-widest text-primary font-extrabold select-none filter drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]">{{ reg.split('-')[0] }}<span class="text-secondary mx-1">•</span>{{ reg.split('-')[1] }}</span>
+<!-- Laser Serial Etching Overlay -->
+<span class="absolute bottom-1 right-2 font-label-mono text-[9px] text-outline tracking-widest">REG: {{ reg }}</span>
+</div>
+<!-- Plate Bottom Strip: Laser-Etched 2D Barcode & Authenticity Specs -->
+<div class="w-full flex items-center justify-between pt-1 font-label-mono text-[10px] text-outline">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface">qr_code_2</span>
+<span>PK-SD-VERIFIED // HIGH-SECURITY RETRO-REFLECTIVE</span>
+</div>
+<span class="tracking-widest">SECURITY EMBOSSED STANDARD</span>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm text-center">
+              Plate contains dual laser etched hot-stamped holograms, tamper-proof snap fasteners, and encrypted verification matrix.
+            </p>
+</div>
+</div>
+<!-- 4-Stage Horizontal Production & Dispatch Progress Tracker -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Manufacturing & Dispatch Timeline</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Step-by-step audit record from central security press to citizen handover.</p>
+</div>
+<span class="font-label-mono text-label-mono px-space-sm py-1 bg-surface-container rounded text-primary">Step {{ stage+1 }} of 4 Active</span>
+</div>
+<!-- Stepper Visual Track -->
+<div class="relative py-2">
+<!-- Connecting Line Track -->
+<div class="hidden md:block absolute top-7 left-12 right-12 h-1 bg-surface-container">
+<!-- Progress fill (Stage 3 is active, so ~66% progress) -->
+<div class="h-full bg-secondary transition-all duration-700" style="width: {{ stage*100/3 }}%"></div>
+</div>
+<!-- Stage Nodes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg md:gap-space-sm relative z-10">
+<!-- Stage 1: Application Verified -->
+<div class="flex md:flex-col items-start md:items-center text-left md:text-center gap-space-md md:gap-space-xs stage-node" data-state="{{ 'future' if stage < 0 else 'current' if stage == 0 else 'complete' }}">
+<div class="w-14 h-14 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">done_all</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-mono text-[11px] text-secondary font-bold uppercase tracking-wider block">Stage 01 • {{ 'Upcoming' if stage < 0 else 'Current' if stage == 0 else 'Complete' }}</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Application Submitted</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Excise fee verified & registration validated.</p>
+<span class="font-label-mono text-label-mono text-on-surface font-medium block pt-1">{{ plate.application_date }}</span>
+</div>
+</div>
+<!-- Stage 2: Security Press & Embossing -->
+<div class="flex md:flex-col items-start md:items-center text-left md:text-center gap-space-md md:gap-space-xs stage-node" data-state="{{ 'future' if stage < 1 else 'current' if stage == 1 else 'complete' }}">
+<div class="w-14 h-14 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-mono text-[11px] text-secondary font-bold uppercase tracking-wider block">Stage 02 • {{ 'Upcoming' if stage < 1 else 'Current' if stage == 1 else 'Complete' }}</span>
+<h4 class="font-title-md text-title-md text-primary font-bold">Security Embossing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hot-stamped retro plate fabricated & laser coded.</p>
+<span class="font-label-mono text-label-mono text-on-surface font-medium block pt-1">Status milestone</span>
+</div>
+</div>
+<!-- Stage 3: Ready for Collection (Current Active) -->
+<div class="flex md:flex-col items-start md:items-center text-left md:text-center gap-space-md md:gap-space-xs stage-node" data-state="{{ 'future' if stage < 2 else 'current' if stage == 2 else 'complete' }}">
+<div class="relative flex-shrink-0">
+<div class="w-14 h-14 rounded-full bg-primary text-secondary-fixed flex items-center justify-center shadow-lg ring-4 ring-secondary-container">
+<span class="material-symbols-outlined text-[26px]">inventory_2</span>
+</div>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-secondary rounded-full animate-ping"></span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-secondary rounded-full flex items-center justify-center text-[10px] text-on-secondary font-bold">!</span>
+</div>
+<div class="space-y-0.5">
+<div class="inline-flex items-center gap-1 text-secondary font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-mono text-[11px] uppercase tracking-wider">Stage 03 • {{ 'Upcoming' if stage < 2 else 'Current' if stage == 2 else 'Complete' }}</span>
+</div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Ready for Collection</h4>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Dispatched & vaulted at Civic Centre branch.</p>
+<span class="font-label-mono text-label-mono text-primary font-semibold block pt-1">Status milestone</span>
+</div>
+</div>
+<!-- Stage 4: Citizen Delivery & Handover -->
+<div class="flex md:flex-col items-start md:items-center text-left md:text-center gap-space-md md:gap-space-xs opacity-60 stage-node" data-state="{{ 'future' if stage < 3 else 'current' if stage == 3 else 'complete' }}">
+<div class="w-14 h-14 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">fingerprint</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-mono text-[11px] text-outline font-semibold uppercase tracking-wider block">Stage 04 • {{ 'Upcoming' if stage < 3 else 'Current' if stage == 3 else 'Complete' }}</span>
+<h4 class="font-title-md text-title-md text-on-surface">Biometric Handover</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Physical inspection and digital citizen sign-off.</p>
+<span class="font-label-mono text-label-mono text-outline block pt-1">{{ plate.delivery_date or 'Not delivered' }}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Collection Instructions, Required Checklist, Gatepass & Map -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Collection Center Notification Card -->
+<div class="bg-primary text-on-primary rounded-xl shadow-xl p-space-lg relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-secondary-container/10 blur-xl pointer-events-none"></div>
+<div class="flex items-center gap-space-xs text-secondary-fixed mb-space-sm">
+<span class="material-symbols-outlined text-[22px]">location_on</span>
+<span class="font-label-mono text-label-mono uppercase tracking-wider">Designated Pickup Hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mb-space-xs">
+            Excise Civic Centre Branch
+          </h3>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+            Gulshan-e-Iqbal, University Road, Karachi.
+          </p>
+<!-- Branch Meta Details -->
+<div class="mt-space-md pt-space-md bg-primary-container/60 rounded-lg p-space-sm space-y-space-xs">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-primary-container font-label-md text-label-md">Assigned Counter:</span>
+<span class="font-title-md text-title-md text-secondary-fixed font-bold">Counter #14 (Security Plates)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-primary-container font-label-md text-label-md">Operating Schedule:</span>
+<span class="text-on-primary font-medium">Mon - Fri (09:00 AM - 04:30 PM)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-primary-container font-label-md text-label-md">Officer Incharge:</span>
+<span class="text-on-primary font-medium">Syed Farhan Ali (Excise Insp.)</span>
+</div>
+</div>
+<!-- Download Slip Action Button -->
+<div class="mt-space-lg pt-space-xs space-y-space-xs">
+<button class="w-full py-3.5 px-space-md bg-secondary text-on-secondary rounded-lg font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-md hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all active:scale-[0.98]" onclick="triggerSlipDownload()" type="button">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+<span>Print Demo Pickup Slip</span>
+</button>
+<p class="font-body-sm text-[12px] text-center text-on-primary-container">Academic record only. Not a valid gatepass.</p>
+</div>
+</div>
+<!-- Required Documents Checklist -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg space-y-space-md">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-primary font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">checklist</span>
+<span>Required for Handover</span>
+</h4>
+<span class="font-label-mono text-label-mono text-on-surface-variant">Mandatory</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Under Section 32 of Sindh Motor Vehicles Act, number plates are strictly handed over to registered owner or biometric-authorized nominee.
+          </p>
+<ul class="space-y-space-sm pt-space-xs">
+<li class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">id_card</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-primary font-semibold block">Original CNIC of Owner</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Valid Nadra Smart National Identity Card must be physically presented.</span>
+</div>
+</li>
+<li class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-primary font-semibold block">Original Registration Book / Smart Card</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Official SVMVS vehicle smart registration token or legacy logbook.</span>
+</div>
+</li>
+<li class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-primary font-semibold block">Paid Challan / Fee Receipt Voucher</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Bank stamped National Bank of Pakistan or 1Link e-receipt acknowledgment.</span>
+</div>
+</li>
+<li class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-primary font-semibold block">Authority Letter (If Commercial/Corporate)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Required only if vehicle is registered under corporate entity or firm name.</span>
+</div>
+</li>
+</ul>
+<!-- Security Fastener Notice -->
+<div class="p-space-sm bg-surface-container rounded-lg flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] text-secondary flex-shrink-0">build</span>
+<span>Free official snap-fit rivet mounting is available at Civic Centre Bay 4.</span>
+</div>
+</div>
+<!-- Location Center Map Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-md space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">Civic Centre Map Navigation</span>
+<a class="font-label-md text-label-md text-secondary hover:underline flex items-center gap-0.5" href="https://maps.google.com" rel="noopener noreferrer" target="_blank">
+<span>Open in GPS</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</a>
+</div>
+<div class="w-full h-44 rounded-lg bg-cover bg-center overflow-hidden relative shadow-inner" data-location="Civic Centre, University Road, Gulshan-e-Iqbal, Karachi, Pakistan" style="background-image: url(/static/stitch/pickup-map.jpg)">
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[1px] flex items-center justify-center">
+<div class="bg-surface-container-lowest px-space-md py-space-xs rounded-full shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">near_me</span>
+<span class="font-label-md text-label-md text-primary font-bold">Excise Counter #14</span>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant text-[12px] pt-1">
+            Dedicated parking accessible via University Road Gate 2.
+          </p>
+</div>
+</div>
+</div>
+</section>{% else %}<p role="alert" class="max-w-7xl mx-auto p-space-lg bg-error-container">{{ notice }}</p>{% endif %}
+<!-- Interactive JavaScript -->
+
+</div></main>{% include 'stitch/footer.html' %}
+{% endblock %}

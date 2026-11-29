@@ -1,0 +1,383 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Citizen Dashboard{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-on-surface antialiased design-citizen{% endblock %}
+{% block content %}
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="px-space-lg pt-space-lg pb-space-md flex items-center gap-space-sm"><div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">verified</span></div><div><div class="font-title-md text-title-md text-primary leading-tight">SVMVS Portal</div><div class="font-label-md text-label-md text-on-surface-variant">Government of Sindh</div></div></div><div class="px-space-md py-space-sm"><div class="font-label-mono text-label-mono text-on-surface-variant uppercase px-space-sm mb-space-xs">Services Navigation</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary rounded-lg font-title-md shadow-[0_1px_3px_rgba(15,39,66,0.05)]"><a aria-current="page" class="flex items-center gap-3 px-space-md py-2.5 transition-all bg-primary-container text-on-primary rounded-lg font-title-md shadow-[0_1px_3px_rgba(15,39,66,0.05)]" data-notice="This service is not available in the academic demo." data-path="overview" href="/citizen"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-title-md text-title-md">Overview</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-notice="This service is not available in the academic demo." data-path="my-vehicles" href="#garage"><span class="material-symbols-outlined text-[20px]">directions_car</span><span class="font-title-md text-title-md">My Vehicles</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="vehicle-verification" href="/verify"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="font-title-md text-title-md">Vehicle Verification</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-notice="This service is not available in the academic demo." data-path="number-plate-tracking" href="/plate-status"><span class="material-symbols-outlined text-[20px]">pin</span><span class="font-title-md text-title-md">Number Plate Tracking</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="tax-calculator" href="/tax-calculator"><span class="material-symbols-outlined text-[20px]">calculate</span><span class="font-title-md text-title-md">Tax Calculator</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-notice="This service is not available in the academic demo." data-path="my-tax-records" href="#ledger"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-title-md text-title-md">My Tax Records</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-notice="This service is not available in the academic demo." data-path="profile-settings" href="/owner/verify"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-title-md text-title-md">Identity lookup</span></a></nav></div></div><div class="p-space-md bg-surface-container-low"><a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-error hover:bg-error-container hover:text-on-error-container transition-all" data-logout="" data-notice="This service is not available in the academic demo." data-path="logout" href="#sign-out"><span class="material-symbols-outlined text-[20px]">logout</span><span class="font-title-md text-title-md">Logout</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div><span class="font-title-md text-title-md text-primary font-headline-sm">Welcome, {{ owner.name }}</span><div class="flex items-center gap-space-xs mt-0.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md"><span class="material-symbols-outlined text-[14px]">verified_user</span><span>{{ owner.cnic }}</span></span><span class="font-label-md text-label-md text-secondary font-medium">Demo citizen</span></div></div></div><div class="flex items-center gap-space-md"><div class="relative cursor-pointer p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-error text-on-error font-label-md text-[10px] font-bold rounded-full flex items-center justify-center">2</span></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="text-right hidden sm:block"><div class="font-title-md text-title-md text-on-surface leading-tight">{{ owner.name }}</div><div class="font-label-md text-label-md text-on-surface-variant">Citizen Account</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen px-space-lg py-space-lg"><div class="flex flex-col w-full space-y-space-lg">
+<!-- Personalized Citizen Welcome Banner -->
+<section class="relative w-full rounded-xl bg-primary text-on-primary p-space-lg shadow-xl overflow-hidden">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-gradient-to-br from-secondary/20 via-on-tertiary-container/10 to-transparent blur-3xl pointer-events-none"></div>
+<div class="absolute right-40 -bottom-20 w-64 h-64 rounded-full bg-primary-fixed/5 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-2xl">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">fingerprint</span>Demo identity verified</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high/20 text-surface-variant font-label-mono text-label-mono">CNIC: {{ owner.cnic }} ({{ owner.city }})</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-on-primary">Welcome back, {{ owner.name }}</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>Active citizen session • Synthetic vehicle registry</p>
+</div>
+<!-- Header Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm self-start lg:self-center">
+<a class="inline-flex items-center gap-2 px-space-md py-3 rounded-lg bg-surface-container-lowest text-primary font-title-md text-title-md hover:bg-surface-container-low transition-all shadow-md active:scale-[0.98]" href="/owner/verify">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>Find my vehicles</a>
+<a class="inline-flex items-center gap-2 px-space-md py-3 rounded-lg bg-secondary text-on-secondary font-title-md text-title-md hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-all shadow-md active:scale-[0.98]" href="#ledger">
+<span class="material-symbols-outlined text-[20px]">payments</span>Review annual assessments</a>
+</div>
+</div>
+</section>
+<!-- Top 4 KPI Summary Cards Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: Registered Vehicles -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">garage</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          All Verified
+        </span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-xl text-headline-xl text-on-surface">{{ fleet|length }}</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Registered Vehicles</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Active registrations</div>
+</div>
+</div>
+<!-- Card 2: Paid Taxes -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+          Up to date
+        </span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-xl text-headline-xl text-secondary">PKR {{ '{:,}'.format(collected) }}</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Paid Taxes (All Years)</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Clearing Provincial Cess & Token</div>
+</div>
+</div>
+<!-- Card 3: Outstanding Dues -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>{{ 'Action Required' if due else 'Clear' }}</span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-xl text-headline-xl text-error">PKR {{ '{:,}'.format(due) }}</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Outstanding Dues</div>
+<div class="font-body-sm text-body-sm text-error mt-0.5">Outstanding annual assessments</div>
+</div>
+</div>
+<!-- Card 4: Plate Status -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+          Ready for Collection
+        </span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-xl text-headline-xl text-on-surface">{{ ready }} ready</div>
+<div class="font-title-md text-title-md text-on-surface-variant">Number Plate Tracking</div>
+<div class="font-body-sm text-body-sm text-outline mt-0.5">Across your linked vehicles</div>
+</div>
+</div>
+</section>
+<!-- Main Content 2/3 and 1/3 Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column (8 of 12 columns = 2/3) -->
+<div class="lg:col-span-8 space-y-space-lg">
+<!-- Section: My Verified Vehicles -->
+<div class="space-y-space-md" id="garage">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">My Verified Vehicles</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vehicles linked to your authenticated demo account</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 rounded bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm" data-filter="all">All ({{ fleet|length }})</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md" data-filter="car">Other vehicles</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md" data-filter="motorcycle">Motorcycles</button>
+</div>
+</div>
+<div class="space-y-space-md">
+<!-- Vehicle 1: Toyota Corolla Altis Grande -->
+{% for v in fleet %}<div class="rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all overflow-hidden" data-fleet-type="{{ v.vehicle_type }}">
+<!-- Header bar with plate & status -->
+<div class="bg-surface-container-low px-space-md py-3 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-3">
+<!-- Sindh Plate Pill -->
+<div class="inline-flex items-center rounded-lg bg-surface-container-lowest shadow-sm px-3 py-1">
+<span class="font-label-mono text-label-mono font-bold text-primary tracking-widest uppercase mr-2">SINDH</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-wider">{{ v.registration_no }}</span>
+</div>
+<div class="text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>{{ owner.city }} registry</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Tax: {{ current.get(v._id,'No assessment') }}</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>Active registration</span>
+</div>
+</div>
+<!-- Body Details -->
+<div class="p-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[36px]">directions_car</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-primary font-bold">{{ v.manufacturer }} {{ v.model }}</h3>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Model {{ v.year }} • {{ v.engine_cc }} cc • {{ v.color }}</div>
+<div class="font-label-mono text-label-mono text-outline mt-1">Class: {{ v.vehicle_type }}</div>
+</div>
+</div>
+<!-- Tax clearance meter -->
+<div class="bg-surface-container-low p-3 rounded-lg flex items-center gap-4 flex-shrink-0">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Annual Token Cycle</div>
+<div class="font-title-md text-title-md text-secondary font-bold">{{ current.get(v._id,'Not assessed') }}</div>
+<div class="font-label-mono text-[11px] text-outline">Current-year status</div>
+</div>
+<div class="w-12 h-12 relative flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="80, 100" stroke-linecap="round" stroke-width="3.2"></path>
+</svg>
+<span class="absolute font-label-mono text-[11px] font-bold text-secondary">{{ '✓' if current.get(v._id)=='Paid' else '–' }}</span>
+</div>
+</div>
+</div>
+<!-- Action buttons row -->
+<div class="mt-space-md pt-3 flex flex-wrap items-center justify-between gap-2 bg-surface-container-low/50 -mx-space-md -mb-space-md px-space-md py-3">
+<div class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="/verify?reg={{ v.registration_no }}">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+                    View Dossier
+                  </a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" href="/plate-status?reg={{ v.registration_no }}">
+<span class="material-symbols-outlined text-[18px]">download</span>Plate tracker</a>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="/citizen?vehicle={{ v._id }}#ledger">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>View tax history</a>
+</div>
+</div>
+</div>{% else %}<p>No linked vehicles found.</p>{% endfor %}
+<!-- Vehicle 2: Suzuki Cultus VXL (Tax Overdue) -->
+
+<!-- Vehicle 3: Yamaha YBR 125G -->
+
+</div>
+</div>
+<!-- Section: Recent Motor Vehicle Tax & Fee Records -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm p-space-md space-y-space-md" id="ledger">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Recent Motor Vehicle Tax & Fee Records</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Annual records from the academic vehicle registry</p>
+</div>
+<span class="inline-flex items-center gap-1 text-on-tertiary-container hover:underline font-label-lg text-label-lg self-start sm:self-auto">
+<span>{{ taxes|length }} records</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</span>
+</div>
+<!-- Ledger Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<th class="py-3 px-3 rounded-l-lg">Transaction ID</th>
+<th class="py-3 px-3">Vehicle</th>
+<th class="py-3 px-3">Payment Category</th>
+<th class="py-3 px-3">Amount</th>
+<th class="py-3 px-3">Channel / PSID</th>
+<th class="py-3 px-3">Status & Date</th>
+<th class="py-3 px-3 text-right rounded-r-lg">Receipt</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">{% for t in taxes %}<tr class="border-b border-surface-container-low"><td class="p-3">{{ t._id }}</td><td>{{ selected.registration_no }}</td><td>Annual token tax<br>{{ t.tax_year }}</td><td>PKR {{ '{:,}'.format(t.tax_amount) }}</td><td>Demo ledger</td><td>{{ t.status }}</td><td>Paid {{ '{:,}'.format(t.paid_amount) }}</td></tr>{% else %}<tr><td colspan="7" class="p-4">No assessments recorded.</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (4 of 12 columns = 1/3) -->
+<div class="lg:col-span-4 space-y-space-lg">
+<!-- Widget 1: Live Number Plate Tracker -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm p-space-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">pin</span>
+<h2 class="font-title-md text-title-md text-primary font-bold">Live Plate Tracker</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">Active</span>
+</div>
+<!-- Plate preview card -->
+<div class="rounded-lg bg-surface-container-low p-3 flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Retro-Reflective Laser Plate</div>
+<div class="font-headline-sm text-headline-sm text-primary tracking-wider font-bold">{{ selected.registration_no if selected else 'No vehicle' }}</div>
+<div class="font-body-sm text-body-sm text-outline">Status: {{ plate.status if plate else 'No application' }}</div>
+</div>
+<div class="w-12 h-12 bg-surface-container-lowest rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[28px] text-secondary">verified_user</span>
+</div>
+</div>
+<!-- 4-Stage Vertical Stepper -->
+<div class="space-y-4 pt-1">
+<!-- Step 1 (Completed) -->
+<div class="flex items-start gap-3" data-state="{{ 'future' if not plate or stages.index(plate.status)<0 else 'complete' }}">
+<div class="flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="w-0.5 h-7 bg-secondary my-0.5"></div>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-primary">Fee Approved & Verified</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant">{{ plate.application_date.strftime('%d %b %Y') if plate else '—' }}</div>
+</div>
+</div>
+<!-- Step 2 (Completed) -->
+<div class="flex items-start gap-3" data-state="{{ 'future' if not plate or stages.index(plate.status)<1 else 'complete' }}">
+<div class="flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="w-0.5 h-7 bg-secondary my-0.5"></div>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-primary">Laser Embossing & Security QR</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant">Production milestone</div>
+</div>
+</div>
+<!-- Step 3 (Current / Active) -->
+<div class="flex items-start gap-3" data-state="{{ 'future' if not plate or stages.index(plate.status)<2 else 'complete' }}">
+<div class="flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md animate-pulse">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+</div>
+<div class="w-0.5 h-7 bg-surface-container-high my-0.5"></div>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-primary flex items-center gap-1.5">
+<span>Ready for Collection</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface mt-0.5">Collection milestone</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant">Mon-Fri (09:00 AM - 03:00 PM)</div>
+</div>
+</div>
+<!-- Step 4 (Pending) -->
+<div class="flex items-start gap-3" data-state="{{ 'future' if not plate or stages.index(plate.status)<3 else 'complete' }}">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-semibold text-outline">Citizen Handover & Activation</div>
+<div class="font-label-mono text-[11px] text-outline">{{ plate.delivery_date.strftime('%d %b %Y') if plate and plate.delivery_date else 'Delivery not recorded' }}</div>
+</div>
+</div>
+</div>
+<a class="w-full py-2.5 px-4 rounded-lg bg-primary text-on-primary font-title-md text-title-md hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-sm" href="/plate-status?reg={{ selected.registration_no if selected else '' }}">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>View plate timeline</a>
+</div>
+<!-- Widget 2: Quick Civic Services -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm p-space-md space-y-space-md">
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">Quick Civic Services</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Self-service excise & taxation procedures</p>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Tile 1 -->
+<a class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all group flex flex-col justify-between" href="/owner/verify">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<div class="mt-3">
+<div class="font-title-md text-[14px] leading-snug text-primary font-bold">Identity lookup</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant mt-0.5">Citizen service</div>
+</div>
+</a>
+<!-- Tile 2 -->
+<a class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all group flex flex-col justify-between" href="/verify">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<div class="mt-3">
+<div class="font-title-md text-[14px] leading-snug text-primary font-bold">Vehicle verification</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant mt-0.5">Citizen service</div>
+</div>
+</a>
+<!-- Tile 3 -->
+<a class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all group flex flex-col justify-between" href="/plate-status">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">swap_calls</span>
+</div>
+<div class="mt-3">
+<div class="font-title-md text-[14px] leading-snug text-primary font-bold">Plate tracking</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant mt-0.5">Citizen service</div>
+</div>
+</a>
+<!-- Tile 4 -->
+<a class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all group flex flex-col justify-between" href="/tax-calculator">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">stars</span>
+</div>
+<div class="mt-3">
+<div class="font-title-md text-[14px] leading-snug text-primary font-bold">Tax calculator</div>
+<div class="font-label-mono text-[11px] text-on-surface-variant mt-0.5">Citizen service</div>
+</div>
+</a>
+</div>
+</div>
+<!-- Widget 3: Urgent Notifications & Advisories -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm p-space-md space-y-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">campaign</span>
+<h2 class="font-title-md text-title-md text-primary font-bold">Registry Advisories</h2>
+</div>
+<div class="space-y-space-sm">
+<!-- Notice 1: Rebate -->
+<div class="p-3 rounded-lg bg-secondary-container/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0 mt-0.5">percent</span>
+<div>
+<div class="font-title-md text-[13px] font-bold text-on-secondary-container">Tax estimates</div>
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface-variant mt-0.5">Estimates use illustrative rates. No payments are processed by this portal.</p>
+</div>
+</div>
+<!-- Notice 2: Impound warning -->
+<div class="p-3 rounded-lg bg-error-container/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[22px] flex-shrink-0 mt-0.5">gavel</span>
+<div>
+<div class="font-title-md text-[13px] font-bold text-on-error-container">Outstanding assessments</div>
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface-variant mt-0.5">Account:<strong class="text-error font-mono">{{ owner.name }}</strong>has PKR {{ '{:,}'.format(due) }} outstanding across the recorded years.</p>
+</div>
+</div>
+</div>
+<!-- Helpline & Support footer -->
+<div class="pt-2 flex items-center justify-between text-outline font-label-md text-label-md">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">headset_mic</span>
+            Excise Helpline: 1052
+          </span>
+<a class="text-on-tertiary-container hover:underline" href="/#faq-accordion">FAQs & Help Desk</a>
+</div>
+</div>
+</div>
+</div>
+</div></main></div>
+{% endblock %}

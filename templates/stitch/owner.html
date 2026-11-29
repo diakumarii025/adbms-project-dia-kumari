@@ -1,0 +1,386 @@
+{% extends 'stitch/base.html' %}
+{% block title %}CNIC Verification{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-body-md text-on-surface antialiased design-owner{% endblock %}
+{% block content %}
+{% include 'stitch/header.html' %}<main class="w-full pt-[120px] bg-surface min-h-[calc(100vh-120px)]"><div class="flex flex-col w-full">
+<!-- Subtle decorative ambient glow contained in parent -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 right-1/4 w-96 h-96 bg-primary-fixed/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-48 -left-20 w-80 h-80 bg-secondary-fixed/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-gutter py-space-lg w-full flex flex-col gap-space-lg relative z-10">
+<!-- Breadcrumbs & Section Marker -->
+<div class="flex flex-wrap items-center justify-between gap-y-2">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" data-path="home" href="/">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface-variant/70">Services</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-semibold text-primary">CNIC Registry Lookup</span>
+</nav>
+<div class="flex items-center gap-2 bg-surface-container px-space-sm py-1 rounded-full text-primary font-label-mono text-label-mono">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>SECURE ENDPOINT • PK-SINDH-VERIFY-04</span>
+</div>
+</div>
+<!-- Main Title Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="max-w-3xl">
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase mb-1 tracking-wider">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span>National Identity Motor Asset Index</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">Vehicle Verification From CNIC</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 leading-relaxed">
+            Search registered motor vehicle ownership records associated with an authorized Citizen Computerised National Identity Card (CNIC) under Government of Sindh database.
+          </p>
+</div>
+<!-- Live Registry Stats Chip -->
+<div class="flex items-center gap-4 bg-surface-container-low p-space-sm rounded-xl self-start lg:self-auto">
+<div class="w-12 h-12 rounded-lg bg-primary flex items-center justify-center text-secondary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col pr-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Central Motor Archive</span>
+<span class="font-headline-sm text-headline-sm text-primary">Demo Registry</span>
+</div>
+</div>
+</div>
+<!-- Security & Privacy Notice Banner -->
+<div class="bg-primary text-on-primary rounded-xl p-space-md lg:p-space-lg shadow-md relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-primary-container/40 to-transparent pointer-events-none"></div>
+<div class="flex flex-col md:flex-row gap-space-md items-start relative z-10">
+<div class="p-2.5 rounded-lg bg-secondary text-on-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[26px]">gavel</span>
+</div>
+<div class="flex flex-col gap-1.5 flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-title-md text-title-md text-on-primary">Statutory Citizen Privacy & Compliance Mandate</span>
+<span class="bg-primary-container text-secondary-fixed font-label-mono text-label-mono px-2 py-0.5 rounded">PECA ACT 2016 COMPLIANT</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-container leading-relaxed">
+              Ownership data displayed through this gateway is strictly restricted to bona fide asset owners, authorized family custodians, and designated legal representatives. In compliance with the Prevention of Electronic Crimes Act (PECA) 2016 and Sindh Excise Data Protection Directives, all sensitive citizen identifiers are cryptographically masked. Unauthorized queries, bulk scraping, or spoofing identity credentials constitutes a punishable federal offense resulting in punitive fines and legal prosecution.
+            </p>
+</div>
+<div class="shrink-0 self-center md:self-start">
+<div class="flex items-center gap-1.5 text-secondary-fixed font-label-md text-label-md bg-primary-container/70 px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>256-Bit SSL Encrypted</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CNIC Authentication & Search Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-md lg:p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b pb-space-sm border-surface-container">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-title-md text-title-md text-primary">Identity Authorization & Asset Query</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">help</span>
+            Need Help Formatting?
+          </span>
+</div>
+<form class="flex flex-col gap-space-md" id="cnic-search-form" method="post">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-end">
+<!-- CNIC Input -->
+<div class="md:col-span-6 lg:col-span-5 flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-primary flex items-center justify-between" for="cnic-input">
+<span>Citizen Computerized National Identity Card (CNIC)</span>
+<span class="text-error font-body-sm text-body-sm">* Required</span>
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<input class="w-full pl-10 pr-10 py-3 bg-surface rounded-lg font-label-mono text-label-mono text-primary placeholder-outline focus:outline-none focus:bg-surface-container-low transition-all shadow-inner" id="cnic-input" maxlength="24" name="cnic" placeholder="42101-1234567-1" required="" type="text" value="{{ request.form.get('cnic',owner.cnic) }}"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-primary transition-colors" onclick="clearCnicInput()" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>Use your signed-in account’s dummy CNIC.</span>
+</div>
+<!-- Verification Method / Division -->
+<div class="md:col-span-6 lg:col-span-3 flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-primary" for="division-select">Registration Division</label>
+<div class="relative">
+<select class="w-full px-3 py-3 bg-surface rounded-lg font-body-md text-body-md text-primary appearance-none focus:outline-none focus:bg-surface-container-low transition-all" id="division-select" name="city"><option value="" {% if request.values.get('city') == '' %}selected{% endif %}>All Sindh jurisdictions</option>
+<option value="Karachi" {% if request.values.get('city') == 'Karachi' %}selected{% endif %}>Karachi</option>
+<option value="Hyderabad" {% if request.values.get('city') == 'Hyderabad' %}selected{% endif %}>Hyderabad</option>
+<option value="Sukkur" {% if request.values.get('city') == 'Sukkur' %}selected{% endif %}>Sukkur</option>
+<option value="Larkana" {% if request.values.get('city') == 'Larkana' %}selected{% endif %}>Larkana</option>
+<option value="Mirpurkhas" {% if request.values.get('city') == 'Mirpurkhas' %}selected{% endif %}>Mirpurkhas</option></select>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Scope covers all motorized classes.</span>
+</div>
+<!-- Submit Action -->
+<div class="md:col-span-12 lg:col-span-4 flex items-center">
+<button class="w-full h-[48px] bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]" id="search-btn" type="submit">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">search_check</span>
+<span id="btn-text">Search Registered Vehicles</span>
+</button>
+</div>
+</div>
+<!-- Legal Attestation / Checkbox -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<label class="flex items-center gap-3 cursor-pointer select-none">
+<input checked="" class="w-5 h-5 rounded text-secondary bg-surface accent-secondary cursor-pointer" id="consent-check" name="consent" required="" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">
+                I solemnly affirm under penalty of law that I am the verified CNIC holder or an officially authorized legal attorney executing this lookup for genuine tax and transfer purposes.
+              </span>
+</label>
+<div class="shrink-0 flex items-center gap-1 font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-[18px]">fingerprint</span>
+<span>NADRA-Coupled</span>
+</div>
+</div>
+<input type="hidden" name="csrf" value="{{ csrf() }}"></form>
+</div>
+<!-- RESULTS DASHBOARD SECTION -->
+{% if not notice %}<div class="flex flex-col gap-space-lg" id="results-dashboard">
+<!-- Citizen Profile & Asset Summary Strip -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-md lg:p-space-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Identity Summary -->
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center text-primary-fixed shadow-sm relative shrink-0">
+<span class="material-symbols-outlined text-[32px]">account_circle</span>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary">{{ owner.name }}</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+                  Verified Citizen
+                </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="font-label-mono text-label-mono bg-surface-container px-2 py-0.5 rounded text-on-surface">CNIC: {{ owner.cnic }}</span>
+<span>Filer Status: <strong class="text-secondary">Not assessed</strong></span>
+<span>Domicile: {{ owner.city }} (Sindh)</span>
+</div>
+</div>
+</div>
+<!-- Total Count Metric Cards -->
+<div class="flex flex-wrap items-center gap-space-sm lg:gap-space-md">
+<!-- 4-Wheelers -->
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">directions_car</span>
+<div>
+<span class="block font-headline-sm text-headline-sm text-primary leading-tight">{{ fleet|rejectattr('vehicle_type','equalto','Motorcycle')|list|length }}</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Four Wheelers</span>
+</div>
+</div>
+<!-- 2-Wheelers -->
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">two_wheeler</span>
+<div>
+<span class="block font-headline-sm text-headline-sm text-primary leading-tight">{{ fleet|selectattr('vehicle_type','equalto','Motorcycle')|list|length }}</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Two Wheeler</span>
+</div>
+</div>
+<!-- Timestamp Pill -->
+<div class="bg-surface-container px-space-md py-space-sm rounded-lg flex flex-col justify-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Verification Audit Stamp</span>
+<span class="font-label-mono text-label-mono text-primary font-semibold">Current session</span>
+</div>
+</div>
+</div>
+<!-- Registry Results Header Bar -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-y-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary">Associated Active Vehicle Records</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-md text-label-md">{{ fleet|length }} Assets Found</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Live sync with Motor Registration Wings: Karachi & Hyderabad</span>
+</div>
+</div>
+<!-- VEHICLE ASSET CARDS GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- VEHICLE 1: Honda Civic (Active / Paid) -->
+{% for v in fleet %}<div class="bg-surface-container-lowest rounded-xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+<div>
+<!-- Card Top Header -->
+<div class="bg-primary text-on-primary p-space-md flex items-center justify-between relative overflow-hidden">
+<div class="flex items-center gap-space-sm z-10">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[24px]">directions_car</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-wider font-extrabold">{{ v.registration_no }}</span>
+<span class="bg-secondary-fixed/30 text-secondary-fixed font-label-mono text-label-mono px-1.5 py-0.2 rounded text-[11px]">SINDH</span>
+</div>
+<span class="font-label-md text-label-md text-on-primary-container">District {{ owner.city }}</span>
+</div>
+</div>
+<span class="z-10 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Active Title
+                </span>
+<div class="absolute -right-4 -bottom-6 opacity-10 text-on-primary pointer-events-none">
+<span class="material-symbols-outlined text-[90px]">minor_crash</span>
+</div>
+</div>
+<!-- Vehicle Descriptive Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div>
+<h3 class="font-title-md text-title-md text-primary font-bold">{{ v.manufacturer }} {{ v.model }}</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Model Year: {{ v.year }} • {{ v.color }}</span>
+</div>
+<!-- Structured Metadata Grid -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-container-low p-space-sm rounded-lg font-body-sm text-body-sm">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-md text-label-md">Classification</span>
+<span class="text-on-surface font-medium">{{ v.vehicle_type }}</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-md text-label-md">Displacement</span>
+<span class="text-on-surface font-medium font-label-mono">{{ v.engine_cc }} cc</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-md text-label-md">Chassis Mask</span>
+<span class="text-on-surface font-medium font-label-mono">Not published</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-md text-label-md">Engine Mask</span>
+<span class="text-on-surface font-medium font-label-mono">Not published</span>
+</div>
+</div>
+<!-- Tax Status Visual Strip -->
+<div class="p-space-sm bg-surface-container rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Motor Vehicle Tax</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">{{ v.tax_status }}</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+</div>
+<!-- Security Plate Tracking mini-badge -->
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">qr_code_2</span>Registration active</span>
+<span class="font-label-mono text-label-mono text-on-surface">RC Book: Valid</span>
+</div>
+</div>
+</div>
+<!-- Card Bottom Action -->
+<div class="p-space-md pt-0">
+<a class="w-full h-11 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all shadow-sm" data-path="vehicle-verification" href="/verify?reg={{ v.registration_no|urlencode }}">
+<span>View vehicle dossier</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>{% else %}<p>No linked vehicles found.</p>{% endfor %}
+<!-- VEHICLE 2: Suzuki Cultus (Tax Due / Amber Warning) -->
+
+<!-- VEHICLE 3: Yamaha Motorcycle (Lifetime Paid) -->
+
+</div>
+</div>{% else %}<p class="p-space-lg bg-error-container" role="alert">{{ notice }}</p>{% endif %}
+<!-- INFORMATION, TRANSFER & REGIONAL CIVIC SUPPORT PANELS -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mt-space-sm">
+<!-- Left: Guidance on Discrepancies & Asset Transfers -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">assignment_turned_in</span>
+<h2 class="font-title-md text-title-md text-primary">Ownership Discrepancies & Vehicle Transfers</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            If any vehicle listed above has already been sold on an open letter or through a deed, remember that Sindh Motor Vehicles Ordinance requires the seller to process official biometric ownership transfer within 30 days to avoid liability for third-party traffic challans or civic infractions.
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm pt-1">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0">transfer_within_a_station</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary">Sold a Listed Vehicle?</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Initiate an online e-Transfer or submit an irrevocable Seller Notice to freeze civil liability.</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0">edit_note</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary">Correction of CNIC / Name</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Request typographical or NADRA CNIC update corrections through our Civic Verification Counter.</span>
+</div>
+</div>
+</div>
+<!-- Document Requirement Strip -->
+<div class="border-t border-surface-container pt-space-sm flex flex-wrap items-center justify-between gap-y-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+              Original Smart Card or RC Book
+            </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+              Valid NADRA Biometric Slip
+            </span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+              Excise Physical Vehicle Inspection
+            </span>
+</div>
+</div>
+<!-- Right: Civic Facilitation Centers -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-md flex flex-col gap-space-md justify-between">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">apartment</span>
+<h2 class="font-title-md text-title-md text-primary">Citizen Facilitation Centers</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary bg-secondary-container px-2 py-0.5 rounded text-[11px]">WALK-IN SERVICE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">
+              Visit designated one-window facilitation centres across Sindh for manual ledger reviews, certified true-copies, or dispute arbitration:
+            </p>
+<div class="space-y-2.5 mt-space-sm">
+<div class="flex items-start gap-2.5 text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">location_on</span>
+<div>
+<strong class="text-primary">Karachi Central facilitation:</strong>
+<span class="text-on-surface-variant block">Civic Centre, Ground Floor, University Road, Gulshan-e-Iqbal.</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">location_on</span>
+<div>
+<strong class="text-primary">Hyderabad Regional Complex:</strong>
+<span class="text-on-surface-variant block">Shahbaz Building, Block C, Thandi Sarak, Hyderabad.</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm font-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">location_on</span>
+<div>
+<strong class="text-primary">Sukkur Excise Wing:</strong>
+<span class="text-on-surface-variant block">Queens Road Excise Complex, Near District Court, Sukkur.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm border-t border-surface-container flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">General Office Hours: 09:00 AM - 04:00 PM</span>
+<a class="text-primary hover:text-secondary font-label-md text-label-md flex items-center gap-1 transition-colors" data-path="faqs" href="/#faq-accordion">
+<span>View Center Map</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>{% include 'stitch/footer.html' %}
+{% endblock %}

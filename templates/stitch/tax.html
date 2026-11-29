@@ -1,0 +1,425 @@
+{% extends 'stitch/base.html' %}
+{% block title %}Tax Calculator{% endblock %}
+{% block bodyclass %}bg-surface font-body-md text-body-md text-on-surface antialiased design-tax{% endblock %}
+{% block content %}
+{% include 'stitch/header.html' %}<main class="w-full pt-[120px] bg-surface min-h-[calc(100vh-120px)]"><div class="flex flex-col w-full">
+<!-- Top Breadcrumb & Status Ribbon -->
+<section class="w-full bg-surface-container-low py-space-md">
+<div class="max-w-7xl mx-auto px-gutter flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="home" href="/">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span>Home</span>
+</a>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-on-surface-variant">Services</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-primary font-semibold">Motor Vehicle Tax Calculator</span>
+</nav>
+<div class="flex items-center gap-space-sm font-label-md text-label-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+          Schedule: Sindh Finance Act 2024–25
+        </span>
+<span class="hidden sm:inline-flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">update</span>
+          Rates Valid Thru June 30, 2025
+        </span>
+</div>
+</div>
+</section>
+<!-- Editorial Page Title Strip with Visual Accent -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="relative overflow-hidden bg-primary text-on-primary rounded-xl p-space-lg md:p-space-xl shadow-xl">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-primary-container/40 blur-3xl pointer-events-none"></div>
+<div class="absolute right-8 bottom-0 opacity-10 pointer-events-none hidden lg:block">
+<span class="material-symbols-outlined text-[240px] leading-none">account_balance</span>
+</div>
+<div class="relative z-10 max-w-3xl space-y-space-sm">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-primary-container text-secondary-fixed font-label-mono text-label-mono uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+            Official Assessment Gateway
+          </div>
+<h1 class="font-headline-xl text-headline-xl text-on-primary tracking-tight">
+            Motor Vehicle Tax & Fee Calculator
+          </h1>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl leading-relaxed">
+            Calculate accurate estimated annual token tax, transfer fees, advance income tax, and withholding charges in accordance with Sindh Finance Act rules.
+          </p>
+</div>
+<!-- Quick Summary Micro-Bar -->
+<div class="relative z-10 mt-space-lg pt-space-md grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="bg-primary-container/60 backdrop-blur-sm rounded-lg p-space-sm">
+<div class="font-label-md text-label-md text-on-primary-container">Active FBR Rebate</div>
+<div class="font-title-md text-title-md text-secondary-fixed">50% Advance Tax Offset</div>
+</div>
+<div class="bg-primary-container/60 backdrop-blur-sm rounded-lg p-space-sm">
+<div class="font-label-md text-label-md text-on-primary-container">Electronic Payment</div>
+<div class="font-title-md text-title-md text-on-primary">1Bill / Kuickpay / 1Link</div>
+</div>
+<div class="bg-primary-container/60 backdrop-blur-sm rounded-lg p-space-sm">
+<div class="font-label-md text-label-md text-on-primary-container">Exemption Category</div>
+<div class="font-title-md text-title-md text-on-primary">Armed & Specially-Abled</div>
+</div>
+<div class="bg-primary-container/60 backdrop-blur-sm rounded-lg p-space-sm">
+<div class="font-label-md text-label-md text-on-primary-container">Verification Stamp</div>
+<div class="font-title-md text-title-md text-secondary-fixed">QR-Coded Digital Challan</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Two-Column Engine -->
+<section class="w-full pb-space-xl bg-surface">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Input Configuration Form -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-md space-y-space-lg">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[24px] text-primary">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Calculation Parameters</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">
+              Form Rev. 2024.3
+            </span>
+</div>
+<form class="space-y-space-lg" id="taxCalculatorForm">
+<!-- Vehicle Type (Radio Group styled as cards) -->
+<div class="space-y-space-xs">
+<label class="font-title-md text-title-md text-primary flex items-center justify-between">
+<span>1. Vehicle Category</span>
+<span class="font-label-md text-label-md text-outline">Mandatory</span>
+</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
+<label class="vehicle-type-option flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container">
+<input checked="" class="accent-primary w-4 h-4" name="vehicle_type" onchange="computeTax()" type="radio" value="car"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">directions_car</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Motor Car / Private Jeep</span>
+</div>
+</label>
+<label class="vehicle-type-option flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container">
+<input class="accent-primary w-4 h-4" name="vehicle_type" onchange="computeTax()" type="radio" value="bike"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">two_wheeler</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Motorcycle / Scooter</span>
+</div>
+</label>
+<label class="vehicle-type-option flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container">
+<input class="accent-primary w-4 h-4" name="vehicle_type" onchange="computeTax()" type="radio" value="commercial"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Commercial Goods Vehicle</span>
+</div>
+</label>
+<label class="vehicle-type-option flex items-center gap-3 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container">
+<input class="accent-primary w-4 h-4" name="vehicle_type" onchange="computeTax()" type="radio" value="bus"/>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">directions_bus</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Public Transport Bus / Van</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Manufacturer & Make + Engine Capacity Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="space-y-space-xs">
+<label class="font-title-md text-title-md text-primary" for="manufacturer">2. Manufacturer & Make</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:bg-surface-container-high transition-colors" id="manufacturer" onchange="computeTax()" title="Vehicle description; does not change the annual demo rate.">
+<option selected="" value="toyota">Toyota</option>
+<option value="honda">Honda</option>
+<option value="suzuki">Suzuki</option>
+<option value="kia">KIA</option>
+<option value="hyundai">Hyundai</option>
+<option value="changan">Changan</option>
+<option value="other">Other / Imported</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<label class="font-title-md text-title-md text-primary" for="engine_capacity">3. Engine Capacity</label>
+<div class="relative">
+<input aria-label="Engine capacity in cc" class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:bg-surface-container-high transition-colors" id="engine_capacity" max="30000" min="1" onchange="computeTax()" required="" type="number" value="1300"></input>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Model Year + Registration Category -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="space-y-space-xs">
+<label class="font-title-md text-title-md text-primary" for="model_year">4. Manufacturing / Model Year</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:bg-surface-container-high transition-colors" id="model_year" onchange="computeTax()" title="Vehicle description; does not change the annual demo rate.">
+<option selected="" value="2024">2024 (Current Registration)</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+<option value="2021">2021</option>
+<option value="2020">2020 or older</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<label class="font-title-md text-title-md text-primary" for="registration_category">5. Registration Category</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:bg-surface-container-high transition-colors" id="registration_category" onchange="computeTax()" title="Vehicle description; does not change the annual demo rate.">
+<option selected="" value="individual">Individual / Private Citizen</option>
+<option value="corporate">Corporate / Company Owned</option>
+<option value="government">Government / Semi-Govt Organization</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Tax Type Service Selection -->
+<div class="space-y-space-xs">
+<label class="font-title-md text-title-md text-primary" for="tax_type">6. Taxation / Transaction Service Type</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-3 pr-10 appearance-none focus:outline-none focus:bg-surface-container-high transition-colors" id="tax_type" onchange="computeTax()">
+<option selected="" value="token_tax">Annual Motor Vehicle Token Tax</option>
+
+
+
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Tax Filer Status Toggle (Radio pill style) -->
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-title-md text-title-md text-primary">7. FBR Active Taxpayer List (ATL) Status</label>
+<span class="font-label-md text-label-md text-secondary font-medium">Filer Benefits Apply</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<label class="flex items-center justify-center gap-2 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-colors hover:bg-surface-container">
+<input checked="" class="accent-secondary w-4 h-4" name="filer_status" onchange="computeTax()" type="radio" value="filer"/>
+<span class="font-label-lg text-label-lg text-on-surface font-medium">Active Taxpayer (Filer)</span>
+</label>
+<label class="flex items-center justify-center gap-2 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-colors hover:bg-surface-container">
+<input class="accent-primary w-4 h-4" name="filer_status" onchange="computeTax()" type="radio" value="non_filer"/>
+<span class="font-label-lg text-label-lg text-on-surface font-medium">Non-Filer (2x Advance Rate)</span>
+</label>
+</div>
+</div>
+<!-- Number of Tax Years Slider -->
+<div class="space-y-space-xs bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-center justify-between">
+<label class="font-title-md text-title-md text-primary" for="tax_years">8. Assessment Period Duration</label>
+<span class="font-label-mono text-label-mono px-2 py-0.5 rounded bg-primary text-on-primary" id="selected_years_label">1 Year (2024-25)</span>
+</div>
+<input class="w-full accent-primary h-2 bg-surface-container rounded-lg cursor-pointer" id="tax_years" max="3" min="1" oninput="updateYears(this.value)" step="1" type="range" value="1"/>
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant pt-1">
+<span>1 Year</span>
+<span>2 Years</span>
+<span>3 Years (Max Advance)</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-space-sm flex flex-col sm:flex-row gap-space-sm">
+<button class="flex-1 py-3 px-space-lg rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">calculate</span>
+<span>Calculate Tax Assessment</span>
+</button>
+<button class="py-3 px-space-lg rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2" onclick="resetTaxForm()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset Form</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Right Column: Tax Assessment Summary & Breakdown Card -->
+<div class="lg:col-span-5 space-y-space-md sticky top-28">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden">
+<!-- Header with Big Currency Payable Figure -->
+<div class="bg-primary text-on-primary p-space-lg space-y-space-xs relative">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-secondary-fixed uppercase tracking-wider">Total Estimated Payable · Demo</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-primary-fixed font-label-md text-label-md">Sindh Challan</span>
+</div>
+<div class="flex items-baseline gap-2 pt-1">
+<span class="font-body-md text-body-md text-on-primary-container">PKR</span>
+<span class="font-headline-xl text-headline-xl text-on-primary tracking-tight font-extrabold" id="display_total">18,750</span>
+</div>
+<div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between text-on-primary-container font-label-md text-label-md gap-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event</span>
+                  Calculation Date: <strong class="text-on-primary font-medium">October 2024</strong>
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">date_range</span>
+                  1st July 2024 – 30th June 2025
+                </span>
+</div>
+</div>
+<!-- Itemized Fee Breakdown Table -->
+<div class="p-space-lg space-y-space-md">
+<div class="flex items-center justify-between pb-1">
+<span class="font-title-md text-title-md text-primary">Itemized Head-Wise Breakdown</span>
+<span class="font-label-mono text-label-mono text-outline">GOP-SND</span>
+</div>
+<div class="space-y-space-xs font-body-md text-body-md">
+<div class="flex items-center justify-between py-2 px-space-xs rounded bg-surface">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Motor Vehicle Token Tax</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Sindh Excise Head B-02611</span>
+</div>
+<span class="font-semibold text-on-surface" id="val_token">PKR 8,500</span>
+</div>
+<div class="flex items-center justify-between py-2 px-space-xs rounded">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Income Tax / Advance Tax</span>
+<span class="font-label-md text-label-md text-secondary" id="filer_badge_sub">FBR Section 234 (Active Filer)</span>
+</div>
+<span class="font-semibold text-on-surface" id="val_advance">Not applicable</span>
+</div>
+<div class="flex items-center justify-between py-2 px-space-xs rounded bg-surface">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Sindh Infra. Development Cess</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Civil Infrastructure Maintenance</span>
+</div>
+<span class="font-semibold text-on-surface" id="val_cess">PKR 2,000</span>
+</div>
+<div class="flex items-center justify-between py-2 px-space-xs rounded">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Computerized Smart Card / Service Fee</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Security & Automated Verification</span>
+</div>
+<span class="font-semibold text-on-surface" id="val_card">PKR 1,500</span>
+</div>
+<div class="flex items-center justify-between py-2 px-space-xs rounded bg-surface">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Professional Tax</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Provincial Statutory Levy</span>
+</div>
+<span class="font-semibold text-on-surface" id="val_proftax">PKR 750</span>
+</div>
+<div class="flex items-center justify-between py-2 px-space-xs rounded">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Late Surcharge / Penalty</span>
+<span class="font-label-md text-label-md text-secondary">Timely Payment (0% Penalty)</span>
+</div>
+<span class="font-semibold text-secondary" id="val_surcharge">PKR 0.00</span>
+</div>
+</div>
+<!-- Subtotal & Grand Total Row -->
+<div class="pt-space-sm bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md text-primary block">Subtotal & Final Assessment</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Inclusive of all provincial & federal levies</span>
+</div>
+<div class="text-right">
+<span class="font-title-md text-title-md text-primary font-bold" id="display_subtotal">PKR 18,750</span>
+</div>
+</div>
+<!-- Official Regulatory Disclaimer -->
+<div class="bg-surface-container p-space-sm rounded-lg flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+<strong>Notice:</strong> The displayed rates are demonstration estimates based on current Sindh Motor Vehicle Taxation schedules. Final payable amount may vary based on exact chassis classification and pending dues.
+                </p>
+</div>
+<!-- Integrated Civic Action Strip -->
+<div class="space-y-space-xs pt-space-xs">
+<button class="w-full py-3 px-space-md rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all flex items-center justify-center gap-2" onclick="triggerDownload()" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">download</span>
+<span>Save Estimate (PDF)</span>
+</button>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs">
+<button class="py-2.5 px-space-sm rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-on-secondary-container transition-colors flex items-center justify-center gap-1.5" onclick="triggerPayOnline()" type="button">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Payment unavailable</span>
+</button>
+<button class="py-2.5 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Print Tax Summary</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Help Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px] text-secondary-fixed">contact_support</span>
+</div>
+<div class="space-y-0.5">
+<div class="font-title-md text-title-md text-primary">Need Assessment Verification?</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                Contact Excise Taxation Facilitation Center at <strong>111-746-341</strong> or visit Civic Centre Karachi.
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Educational Section: Sindh Tax Bands & Schedule Reference -->
+<section class="w-full py-space-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-gutter space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div>
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">Statutory Tax Schedule</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Engine Capacity & Slab Breakdown</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Refer to the official motor vehicle tax schedules enacted under Section 4 of the Sindh Motor Vehicles Taxation Act.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Slab Card 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">Up to 1000 cc</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md">Tier 1</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Economical compact family passenger cars, hatchbacks, and local assembling units.</p>
+<div class="pt-space-xs space-y-1 font-body-sm text-body-sm">
+<div class="flex justify-between text-on-surface"><span>Base Token Tax:</span> <strong>PKR 1,500 / yr</strong></div>
+<div class="flex justify-between text-on-surface"><span>Filer Advance Tax:</span> <strong>Not applicable</strong></div>
+<div class="flex justify-between text-on-surface"><span>Non-Filer Advance Tax:</span> <strong>Not applicable</strong></div>
+</div>
+</div>
+<!-- Slab Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">1001 to 1300 cc</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-secondary-fixed font-label-md text-label-md">Tier 2 Standard</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mid-sized sedans, crossovers, and standard city utility vehicles.</p>
+<div class="pt-space-xs space-y-1 font-body-sm text-body-sm">
+<div class="flex justify-between text-on-surface"><span>Base Token Tax:</span> <strong>PKR 3,000 / yr</strong></div>
+<div class="flex justify-between text-on-surface"><span>Filer Advance Tax:</span> <strong>Not applicable</strong></div>
+<div class="flex justify-between text-on-surface"><span>Non-Filer Advance Tax:</span> <strong>Not applicable</strong></div>
+</div>
+</div>
+<!-- Slab Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">1,301 cc and above</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-label-md text-label-md">Tier 3 Executive</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Executive sedans, SUVs, 4x4 trucks, and high-displacement imported vehicles.</p>
+<div class="pt-space-xs space-y-1 font-body-sm text-body-sm">
+<div class="flex justify-between text-on-surface"><span>Base Token Tax:</span> <strong>PKR 5,000–15,000</strong></div>
+<div class="flex justify-between text-on-surface"><span>Filer Advance Tax:</span> <strong>Not applicable</strong></div>
+<div class="flex justify-between text-on-surface"><span>Non-Filer Advance Tax:</span> <strong>Not applicable</strong></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Notification Banner Modal Simulation -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-primary text-on-primary px-space-md py-space-sm rounded-xl shadow-2xl flex items-center gap-space-sm" id="actionToast">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]" id="toastIcon">check_circle</span>
+<div>
+<div class="font-title-md text-title-md" id="toastTitle">Challan Generated</div>
+<div class="font-body-sm text-body-sm text-on-primary-container" id="toastMessage">Official estimate document is ready.</div>
+</div>
+</div>
+</div>
+</main>{% include 'stitch/footer.html' %}
+{% endblock %}

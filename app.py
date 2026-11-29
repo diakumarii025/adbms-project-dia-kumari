@@ -167,7 +167,8 @@ def owned():
 
 @app.get("/")
 def home():
-    return render_template("home.html")
+    return render_template("stitch/home.html", fleet_size=db.vehicles.count_documents({"archived_at": None}),
+                           assessed=db.tax_records.count_documents({}))
 
 
 @app.get("/api/session")
@@ -208,18 +209,52 @@ def my_vehicles():
 @app.get("/plate-status")
 @app.get("/tax-calculator")
 def service():
-    return render_template("service.html", service=request.path[1:])
+    if request.path == "/tax-calculator":
+        return render_template("stitch/tax.html")
+    reg = request.args.get("reg", "DEMO-123")
+    context = {"reg": reg, "year": now().year}
+    try:
+        vehicle = public_vehicle(reg)
+        category = request.args.get("category")
+        if category == "road":
+            matches = vehicle["vehicle_type"] != "Motorcycle"
+        else:
+            matches = not category or category == vehicle["vehicle_type"]
+        if not matches:
+            raise Problem("No registration matches this vehicle category.", 404)
+        owner = db.owners.find_one({"_id": vehicle["owner_id"]}, {"city": 1}) or {}
+        city = owner.get("city", "")
+        if request.args.get("city") and request.args["city"] != city:
+            raise Problem("No registration matches this district.", 404)
+        context.update(v=dossier(vehicle), city=city, reg=vehicle["registration_no"])
+        if request.path == "/plate-status":
+            record = plate(reg)
+            context.update(plate=record, stage=STAGES.index(record["status"]))
+        else:
+            context["tax"] = db.tax_records.find_one({"vehicle_id": vehicle["_id"], "tax_year": now().year})
+    except Problem as exc:
+        context["notice"] = exc.message
+    page = "plate" if request.path == "/plate-status" else "vehicle"
+    return render_template(f"stitch/{page}.html", **context)
 
 
-@app.get("/owner/verify")
+@app.route("/owner/verify", methods=["GET", "POST"])
 @restricted("citizen")
 def owner_page():
-    return render_template("service.html", service="owner/verify")
+    owner = db.owners.find_one({"_id": g.user["owner_id"]})
+    notice = None
+    if request.method == "POST" and (not request.form.get("consent") or
+            request.form.get("cnic", "").strip().upper() != owner["cnic"]):
+        notice = "Confirm consent and enter the demo identifier linked to your signed-in account."
+    fleet = [] if notice else [dossier(v) for v in owned()]
+    if request.form.get("city") and request.form["city"] != owner["city"]:
+        fleet = []
+    return render_template("stitch/owner.html", owner=owner, fleet=fleet, notice=notice)
 
 
 @app.get("/login")
 def login_page():
-    return render_template("login.html")
+    return render_template("stitch/login.html")
 
 
 @app.post("/api/login")
@@ -243,6 +278,7 @@ def login():
         login_attempts.pop(address, None)
     session.clear()
     session["username"] = username
+    session.permanent = data.get("remember") is True and user["role"] == "citizen"
     destination = "/admin" if user["role"] == "admin" else "/citizen"
     if data.get("next") == "/owner/verify" and user["role"] == "citizen":
         destination = "/owner/verify"
@@ -263,12 +299,18 @@ def citizen():
         (v for v in fleet if v["_id"] == request.args.get("vehicle")), fleet[0] if fleet else None
     )
     vid = selected["_id"] if selected else None
+    ledger = list(db.tax_records.find({"vehicle_id": {"$in": [v["_id"] for v in fleet]}}).sort("tax_year", -1))
+    registrations = {v["_id"]: v["registration_no"] for v in fleet}
+    applications = list(db.number_plates.find({"vehicle_id": {"$in": list(registrations)}}))
+    current = {t["vehicle_id"]: t["status"] for t in ledger if t["tax_year"] == now().year}
     return render_template(
-        "citizen.html",
+        "stitch/citizen.html",
         owner=db.owners.find_one({"_id": g.user["owner_id"]}),
         fleet=fleet,
         selected=selected,
-        taxes=list(db.tax_records.find({"vehicle_id": vid}).sort("tax_year", -1)),
+        taxes=[t for t in ledger if t["vehicle_id"] == vid], ledger=ledger, registrations=registrations,
+        collected=sum(t["paid_amount"] for t in ledger), due=sum(t["tax_amount"]-t["paid_amount"] for t in ledger),
+        ready=sum(p["status"] == "Ready" for p in applications), current=current,
         plate=db.number_plates.find_one({"vehicle_id": vid}),
     )
 
@@ -276,7 +318,9 @@ def citizen():
 @app.get("/admin")
 @restricted("admin")
 def admin():
-    return render_template("admin.html", metrics=analytics())
+    return render_template("stitch/admin.html", metrics=analytics(),
+                           owners=len(db.vehicles.distinct("owner_id", {"archived_at": None})),
+                           updated=now().strftime("%H:%M UTC"))
 
 
 @app.get("/api/analytics")

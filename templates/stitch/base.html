@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf() }}">
+<title>{% block title %}{% endblock %} · SVMVS</title>
+<link rel="icon" href="/static/stitch/emblem.svg">
+<link rel="stylesheet" href="/static/stitch/utilities.css">
+<link rel="stylesheet" href="/static/stitch/portal.css">
+<script defer src="/static/stitch/portal.js"></script>
+{% if request.path=='/admin' %}<script id="metrics" type="application/json">{{ metrics|tojson }}</script>
+<script defer src="/static/vendor/chart.umd.js"></script><script defer src="/static/charts.js"></script>{% endif %}
+</head><body class="{% block bodyclass %}{% endblock %}">
+{% block content %}{% endblock %}
+<dialog id="service-notice" aria-labelledby="notice-title"><h2 id="notice-title">Academic demo</h2><p></p><form method="dialog"><button autofocus>Close</button></form></dialog>
+</body></html>
