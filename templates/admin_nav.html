@@ -1,0 +1,1 @@
+<nav class="links" aria-label="Administration"><a class="outline" href="/admin">Overview</a>{% for key in resources %}<a class="outline" href="/admin/{{ key }}" {% if kind==key %}aria-current="page"{% endif %}>{{ key|replace('-',' ')|title }}</a>{% endfor %}</nav>

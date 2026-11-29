@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% from 'ui.html' import icon %}
+{% block content %}
+<section class="hero"><div class="intro"><div class="eyebrow"><span class="line"></span> CITIZEN SERVICE PORTAL</div>
+<h1>Vehicle verification,<br><em>made simple.</em></h1>
+<p>Verify registration records, track number plates, and estimate motor vehicle tax in one place.</p>
+<form class="quick" method="get" action="/verify"><label for="quickreg">QUICK REGISTRATION LOOKUP</label><div>{{ icon('search') }}<input id="quickreg" name="reg" placeholder="Enter registration number" maxlength="20" required><button>Verify {{ icon('arrow',16) }}</button></div></form>
+<small class="hint">Try a sample registration: <a href="/verify?reg=DEMO-123">DEMO-123</a></small></div>
+<div class="artboard"><div class="art-tag"><span class="cross">+</span> REGISTRY PREVIEW <span class="art-ref">FIG. 01</span></div>
+<div class="smart"><div class="smarttop">{{ icon('shield',23) }} <span>SINDH VEHICLE REGISTRY</span><span class="chip"></span></div>
+<div class="smartbody"><small>REGISTRATION MARK</small><strong>DEMO-123</strong><span>PRIVATE MOTOR CAR</span></div>
+<svg class="car-art" viewBox="0 0 340 119" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m14 79 5-17 41-12 46-29q7-5 20-5h63q16 0 25 6l40 25 47 9q12 3 17 13l5 15-5 8h-17m-48 1H96m-49-1H21l-9-6z"/><path d="m69 49 42-25 30-2-3 28zm81-26 37 1q11 0 21 6l29 19-91 1zM15 73l31-6 8-10m207-3 37 6 8 11-34-6-11-11zM103 57l-4 22 6 6h137m-94-30-2 27m18-25h12m-54 0h11m175 24h12M22 99h294"/><circle cx="72" cy="86" r="21"/><circle cx="72" cy="86" r="12"/><circle cx="278" cy="86" r="21"/><circle cx="278" cy="86" r="12"/></svg>
+<div class="smartbase"><span>Digital registration card</span><span>SPECIMEN &nbsp; / &nbsp; SD</span></div></div>
+<div class="art-foot"><span><i class="pulse"></i> SYNTHETIC RECORD</span><span>SV · 001</span></div></div></section>
+<section id="services" class="section"><div class="eyebrow"><span class="line"></span> SERVICE DIRECTORY</div><div class="sectiontop"><h2>Vehicle services</h2><span class="count">04 SERVICES</span></div>
+<div class="services">{% for path,title,desc,symbol in services %}<a class="servicecard shade{{ loop.index }}" href="/{{ path }}"><div class="cardtop"><span class="tile">{{ icon(symbol,25) }}</span><span class="num">0{{ loop.index }} / 04</span></div><h3>{{ title }}</h3><p>{{ desc }}</p><div class="cardlink">Open service {{ icon('arrow',16) }}</div></a>{% endfor %}</div></section>
+<section id="guide" class="section guide"><div><div class="eyebrow">CITIZEN GUIDE</div><h2>How verification works</h2></div><ol><li><b>Select a service.</b> Choose the record you want to check.</li><li><b>Enter demo details.</b> Use a registration or sign in for a CNIC lookup.</li><li><b>Review the result.</b> Check the vehicle details, plate stage or tax estimate.</li></ol></section>
+<section class="section faq"><h2>Common questions</h2><details><summary>Are these official vehicle records?</summary><p>No. This independent academic project uses synthetic records and illustrative tax rates.</p></details><details><summary>Do I need an account?</summary><p>Registration lookup, plate tracking and tax estimates are public. Sign in to see vehicles linked to your demo CNIC.</p></details></section>
+{% endblock %}

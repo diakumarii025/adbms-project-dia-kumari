@@ -1,0 +1,14 @@
+{% from 'ui.html' import icon %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf() }}"><meta name="theme-color" content="#102b40">
+<title>{% block title %}Citizen services{% endblock %} · Sindh Vehicle Portal</title>
+<link rel="stylesheet" href="/static/vendor/bootstrap.min.css"><link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>{% block head %}{% endblock %}</head><body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="mast"><div class="wrap"><span><i class="pulse"></i> SINDH CIVIC SERVICES</span><span>PAKISTAN <b> / </b> ACADEMIC DEMO</span></div></div>
+<header><div class="wrap navrow"><a href="/" class="brand"><span class="mark">{{ icon('shield',27) }}</span><span>Sindh Vehicle Portal<small>MANAGEMENT &amp; VERIFICATION</small></span></a>
+<nav aria-label="Main navigation"><a href="/" {% if request.path=='/' %}aria-current="page"{% endif %}>Overview</a><a href="/#services">Services</a><a href="/#guide">How it works</a></nav>
+<div class="account">{% if g.user %}<a class="outline" href="{{ '/admin' if g.user.role=='admin' else '/citizen' }}">Dashboard</a><form method="post" action="/api/logout"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="textbtn">Sign out</button></form>{% else %}<a href="/login" class="outline">{{ icon('lock',15) }} Portal login</a>{% endif %}</div></div></header>
+<main id="main" class="wrap">{% block content %}{% endblock %}</main>
+<footer><div class="wrap foot"><span><strong>Sindh Vehicle Portal</strong> · Academic demonstration</span><span>Synthetic records only <b> / </b> Sindh, Pakistan</span></div></footer>
+</body></html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from 'ui.html' import icon, crumb, field, select %}
+{% set info=(services|selectattr('0','equalto',service)|first) %}
+{% block title %}{{ info[1] }}{% endblock %}
+{% block content %}{{ crumb(info[1]) }}<div class="eyebrow"><span class="line"></span> CITIZEN SERVICES</div>
+<h1 class="pagetitle">{{ info[1] }}</h1><p class="leadtext">{{ info[2] }}</p>
+<div class="split"><section class="panel"><div class="panelhead"><span class="tile">{{ icon(info[3]) }}</span><h2>{{ 'Calculation parameters' if service=='tax-calculator' else 'Search parameters' }}</h2></div>
+<form id="service-form" data-service="{{ service }}">
+{% if service in ['verify','plate-status'] %}{{ field('Vehicle registration number','reg',request.args.get('reg','')) }}<small>Sample registration: DEMO-123</small>
+{% if service=='verify' %}{{ select('Vehicle category','category',types) }}{% endif %}
+{% elif service=='owner/verify' %}{{ field('Demo CNIC','cnic') }}<small>Use the demo identifier on your citizen dashboard.</small>
+{% else %}{{ select('Vehicle category','category',types) }}{{ select('Tax category','tax_category',['Annual token tax']) }}
+{{ field('Engine capacity (cc)','engine_cc','1300','number') }}{{ field('Assessment period (years)','years','2','number') }}{% endif %}
+<button>{{ 'Calculate estimate' if service=='tax-calculator' else 'Track plate' if service=='plate-status' else 'Verify record' }} {{ icon('arrow',16) }}</button></form></section>
+<section class="panel result" aria-live="polite" aria-atomic="true" id="result"><div class="eyebrow">RESULT PREVIEW</div><h2>Awaiting {{ 'parameters' if service=='tax-calculator' else 'lookup' }}</h2><p>Submit the form to see your {{ 'estimated tax breakdown' if service=='tax-calculator' else 'registry result' }} here.</p></section></div>
+<aside class="note">{{ icon('shield') }}<div><b>Academic demonstration</b><p>All records and rates are synthetic. No official verification or payment takes place.</p></div></aside>{% endblock %}

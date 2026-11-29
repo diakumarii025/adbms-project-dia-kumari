@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% from 'ui.html' import crumb, icon %}
+{% block title %}Portal login{% endblock %}{% block content %}{{ crumb('Portal login') }}
+<div class="loginlayout"><section class="loginintro"><div class="eyebrow">SECURE ACCOUNT ACCESS</div><h1>Your vehicle<br>workspace.</h1><p>View your linked vehicles, annual tax records and plate applications with one demo account.</p>{{ icon('shield',74) }}</section>
+<section class="panel"><div class="eyebrow">ACCOUNT PORTAL</div><h2>Sign in</h2><div class="switch"><button type="button" aria-pressed="true" data-role="citizen">Citizen</button><button type="button" aria-pressed="false" data-role="admin">Administrator</button></div>
+<form id="login"><input type="hidden" name="next" value="{{ request.args.get('next','') }}"><label class="field">Username<input name="username" autocomplete="username" required></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in {{ icon('arrow',16) }}</button><p class="feedback" role="status"></p></form>
+<p id="login-tip" class="note smallnote">Citizen demo: citizen / SindhDemo123!</p></section></div>{% endblock %}
