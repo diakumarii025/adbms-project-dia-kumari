@@ -1,0 +1,10 @@
+{
+  "name": "sindh-vehicle-portal",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "https://web-production-675a2bed.up.railway.app/:path*"
+    }
+  ]
+}
