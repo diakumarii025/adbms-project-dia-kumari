@@ -68,4 +68,6 @@ def estimate(data):
     else:
         rate = 10000 if category == TYPES[2] else 8000
         rule = f"{category} flat rate"
-    return dict(category=category, rule=rule, annual_rate=rate, years=years, currency="PKR", total=rate * years)
+    return dict(
+        category=category, rule=rule, annual_rate=rate, years=years, currency="PKR", total=rate * years
+    )

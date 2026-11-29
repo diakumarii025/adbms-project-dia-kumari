@@ -1,0 +1,124 @@
+{
+  "fleet": [
+    {
+      "_id": "Four Wheeler",
+      "count": 800
+    },
+    {
+      "_id": "Commercial Goods",
+      "count": 400
+    },
+    {
+      "_id": "Motorcycle",
+      "count": 400
+    },
+    {
+      "_id": "Public Transport",
+      "count": 400
+    }
+  ],
+  "brands": [
+    {
+      "_id": "Toyota",
+      "count": 800
+    },
+    {
+      "_id": "Hino",
+      "count": 400
+    },
+    {
+      "_id": "Suzuki",
+      "count": 400
+    },
+    {
+      "_id": "Yamaha",
+      "count": 400
+    }
+  ],
+  "cities": [
+    {
+      "_id": "Hyderabad",
+      "count": 400
+    },
+    {
+      "_id": "Karachi",
+      "count": 400
+    },
+    {
+      "_id": "Larkana",
+      "count": 400
+    },
+    {
+      "_id": "Mirpurkhas",
+      "count": 400
+    },
+    {
+      "_id": "Sukkur",
+      "count": 400
+    }
+  ],
+  "plates": [
+    {
+      "_id": "Pending",
+      "count": 471
+    },
+    {
+      "_id": "Processing",
+      "count": 471
+    },
+    {
+      "_id": "Ready",
+      "count": 470
+    },
+    {
+      "_id": "Delivered",
+      "count": 471
+    }
+  ],
+  "vehicles": 2000,
+  "collected": 5132000,
+  "outstanding": 6409000,
+  "debtors": 1333,
+  "top_debts": [
+    {
+      "_id": "DEMO-1001",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1004",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1007",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1010",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1013",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1016",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1022",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1025",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1028",
+      "balance": 6000
+    },
+    {
+      "_id": "DEMO-1031",
+      "balance": 6000
+    }
+  ]
+}

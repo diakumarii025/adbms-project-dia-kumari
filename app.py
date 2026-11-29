@@ -26,8 +26,13 @@ if not key:
         except FileExistsError:
             pass
     key = local_key.read_text()
-app.config.update(SECRET_KEY=key, MAX_CONTENT_LENGTH=16384, SESSION_COOKIE_HTTPONLY=True,
-                  SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=os.getenv("COOKIE_SECURE", "").lower()=="true")
+app.config.update(
+    SECRET_KEY=key,
+    MAX_CONTENT_LENGTH=16384,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.getenv("COOKIE_SECURE", "").lower() == "true",
+)
 
 SERVICES = [
     ("verify", "Vehicle verification", "Check a registration and view its vehicle dossier.", "car"),
@@ -76,11 +81,13 @@ def restricted(role):
             if not g.user:
                 if request.path.startswith("/api/"):
                     raise Problem("Sign in to continue.", 401)
-                return redirect("/login?next="+request.path)
+                return redirect("/login?next=" + request.path)
             if g.user["role"] != role:
                 raise Problem("Your account does not have access to this service.", 403)
             return fn(*args, **kwargs)
+
         return wrapped
+
     return decorator
 
 
@@ -121,21 +128,41 @@ def public_vehicle(reg, category=None):
 
 def dossier(vehicle):
     tax = db.tax_records.find_one({"vehicle_id": vehicle["_id"], "tax_year": now().year})
-    result = {k: vehicle[k] for k in ("registration_no", "manufacturer", "model", "color", "year", "vehicle_type", "engine_cc")}
-    return dict(result, registration_date=vehicle["registration_date"].date().isoformat(),
-                tax_status=tax["status"] if tax else "No assessment recorded")
+    result = {
+        k: vehicle[k]
+        for k in (
+            "registration_no",
+            "manufacturer",
+            "model",
+            "color",
+            "year",
+            "vehicle_type",
+            "engine_cc",
+        )
+    }
+    return dict(
+        result,
+        registration_date=vehicle["registration_date"].date().isoformat(),
+        tax_status=tax["status"] if tax else "No assessment recorded",
+    )
 
 
 def plate(reg):
     vehicle = public_vehicle(reg)
-    record = db.number_plates.find_one({"vehicle_id": vehicle["_id"]}, {"_id": 0, "vehicle_id": 0, "version": 0})
+    record = db.number_plates.find_one(
+        {"vehicle_id": vehicle["_id"]}, {"_id": 0, "vehicle_id": 0, "version": 0}
+    )
     if not record:
         raise Problem("Vehicle found. No plate application has been recorded.", 404)
     return {k: v.date().isoformat() if isinstance(v, datetime) else v for k, v in record.items()}
 
 
 def owned():
-    return list(db.vehicles.find({"owner_id": g.user["owner_id"], "archived_at": None}).sort("registration_no", 1))
+    return list(
+        db.vehicles.find({"owner_id": g.user["owner_id"], "archived_at": None}).sort(
+            "registration_no", 1
+        )
+    )
 
 
 @app.get("/")
@@ -201,7 +228,7 @@ def login():
     username, password = text(data, "username").lower(), text(data, "password", 256)
     address = request.remote_addr
     with attempt_lock:
-        cutoff = monotonic()-300
+        cutoff = monotonic() - 300
         for host in list(login_attempts):
             if login_attempts[host][-1] < cutoff:
                 del login_attempts[host]
@@ -232,11 +259,18 @@ def logout():
 @restricted("citizen")
 def citizen():
     fleet = owned()
-    selected = next((v for v in fleet if v["_id"] == request.args.get("vehicle")), fleet[0] if fleet else None)
+    selected = next(
+        (v for v in fleet if v["_id"] == request.args.get("vehicle")), fleet[0] if fleet else None
+    )
     vid = selected["_id"] if selected else None
-    return render_template("citizen.html", owner=db.owners.find_one({"_id": g.user["owner_id"]}), fleet=fleet, selected=selected,
-                           taxes=list(db.tax_records.find({"vehicle_id": vid}).sort("tax_year", -1)),
-                           plate=db.number_plates.find_one({"vehicle_id": vid}))
+    return render_template(
+        "citizen.html",
+        owner=db.owners.find_one({"_id": g.user["owner_id"]}),
+        fleet=fleet,
+        selected=selected,
+        taxes=list(db.tax_records.find({"vehicle_id": vid}).sort("tax_year", -1)),
+        plate=db.number_plates.find_one({"vehicle_id": vid}),
+    )
 
 
 @app.get("/admin")
@@ -261,7 +295,9 @@ def manage(kind):
         edit = db[RESOURCES[kind][0]].find_one({"_id": request.args["edit"]})
         if not edit:
             raise Problem("Record not found.", 404)
-    return render_template("manage.html", kind=kind, edit=edit, spec=RESOURCES[kind], **listing(kind, request.args))
+    return render_template(
+        "manage.html", kind=kind, edit=edit, spec=RESOURCES[kind], **listing(kind, request.args)
+    )
 
 
 @app.get("/api/search")
@@ -275,11 +311,11 @@ def search():
 @app.route("/api/<kind>/<ident>", methods=["PUT", "DELETE"])
 @restricted("admin")
 def records(kind, ident=None):
-    if kind not in RESOURCES or (request.method=="DELETE" and kind!="vehicles"):
+    if kind not in RESOURCES or (request.method == "DELETE" and kind != "vehicles"):
         abort(404)
     if request.method == "GET":
         return jsonify(listing(kind, request.args))
-    return jsonify(save(kind, body(), ident, request.method=="DELETE")), 200 if ident else 201
+    return jsonify(save(kind, body(), ident, request.method == "DELETE")), 200 if ident else 201
 
 
 if __name__ == "__main__":

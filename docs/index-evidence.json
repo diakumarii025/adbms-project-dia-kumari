@@ -1,0 +1,35 @@
+{
+  "mongodb_version": "8.0.12",
+  "records": 2000,
+  "query": {
+    "registration_no": "DEMO-123"
+  },
+  "before": {
+    "nReturned": 1,
+    "totalDocsExamined": 2000,
+    "totalKeysExamined": 0,
+    "executionTimeMillis": 2,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "registration_no": {
+          "$eq": "DEMO-123"
+        }
+      },
+      "direction": "forward"
+    }
+  },
+  "after": {
+    "nReturned": 1,
+    "totalDocsExamined": 1,
+    "totalKeysExamined": 1,
+    "executionTimeMillis": 10,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "EXPRESS_IXSCAN",
+      "keyPattern": "{ registration_no: 1 }",
+      "indexName": "registration_no_1"
+    }
+  }
+}
