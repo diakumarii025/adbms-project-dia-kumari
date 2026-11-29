@@ -176,6 +176,15 @@ def session_info():
     return jsonify(csrf=csrf(), role=g.user["role"] if g.user else None)
 
 
+@app.get("/health")
+def health():
+    try:
+        db.client.admin.command("ping")
+    except PyMongoError:
+        return jsonify(status="unavailable"), 503
+    return jsonify(status="ok")
+
+
 @app.get("/api/vehicle/<reg>")
 def vehicle_api(reg):
     return jsonify(dossier(public_vehicle(reg, request.args.get("category", ""))))
