@@ -180,7 +180,8 @@ def session_info():
 def health():
     try:
         db.client.admin.command("ping")
-    except PyMongoError:
+    except PyMongoError as exc:
+        app.logger.error("Health database check failed: %s", exc)
         return jsonify(status="unavailable"), 503
     return jsonify(status="ok")
 
