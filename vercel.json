@@ -2,6 +2,10 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/",
+      "destination": "https://web-production-675a2bed.up.railway.app/"
+    },
+    {
       "source": "/:path*",
       "destination": "https://web-production-675a2bed.up.railway.app/:path*"
     }
